@@ -122,7 +122,7 @@ Git 交付条目使用 tag/commit，ImageGen 使用经过校验的 release tarba
 | 插件 | 能力 | 安装来源 | 前置条件 |
 | --- | --- | --- | --- |
 | [`@LiuRJ99/dsh-cpa-plugin`](https://github.com/LiuRJ99/dsh-cpa-plugin) | CLIProxyAPI 模型供应商、GPT/Codex Responses 路由、账号/配额界面（含 Kimi Code）、速度模式、图片生成服务 | GitHub Release `v0.4.12` | DSH peer 服务；用户自行配置 CPA 地址和凭据 |
-| [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | 浏览器 bridge 工具与 Chrome/Firefox 扩展集成 | GitHub Release `v0.1.16-dev.2` bridge tarball + Chrome extension zip；bridge `0.0.16-dev.2` | 匹配的 bridge 与 Chrome 扩展物料；仅源码安装时需要同时构建；Firefox 需要单独构建与 token 配置 |
+| [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | 浏览器 bridge 工具与 Chrome/Firefox 扩展集成 | GitHub Release `v0.1.17-dev.1` bridge tarball + Chrome extension zip；bridge `0.0.17-dev.1` | 匹配的 bridge 与 Chrome 扩展物料；仅源码安装时需要同时构建；Firefox 需要单独构建与 token 配置 |
 | [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS 应用状态、Accessibility Tree、截图、鼠标键盘输入、MCP 服务 | GitHub Release `v0.1.6-dev.4` | macOS、Xcode Command Line Tools、重建 native daemon、Accessibility 与 Screen Recording 授权 |
 | [`ds-bot`（DS Bot）](https://github.com/Fei2411/DS-Bot) | 常驻 Bot 团队、主 Bot、Bot 间消息、群聊与记忆 | registry 精确版本 `0.3.8` | Host 的 LLM、tools、Web 服务及已配置模型。上游 npm 包：直接安装或更新到 registry 当前版本，无需单独验收轮次；Host peer 为 `*`。bundle 还会把整个 profile 的搜索提供者设为 `auto`，见下文 DS Bot 说明 |
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web 侧栏、资源管理器、编辑器、终端、Git、浏览器界面；`ctx.betterSidebar` 服务 | registry 精确版本 `0.32.1` | Taskboard 和 ImageGen 的可选 UI 服务；`0.32.1` 声明 DSH `^0.2.2-rc.2` peer（`0.32.0` 起加入开始页接管、Markdown 预览与侧边对话大修，`0.32.1` 适配 DSH 0.2.2-rc.2 并加入插件页图文详情），更旧的 Host 请留在 `0.30.1`（`^0.2.2-rc.1`）或 `0.28.2`（`^0.2.1-rc.1`）；Taskboard 与 ImageGen 声明只写最低要求的可选 peer（`>=0.21.1`），更新的 Sidebar 版本会被接受，不再出现可选 peer 警告，见兼容性说明 |
@@ -391,7 +391,7 @@ npm view <registry-package>@<精确版本> version dist.integrity
 | 来源 | 目标 | 提交 |
 | --- | --- | --- |
 | CPA | `v0.4.12` | `571e5f5631f6307728d04285a35db66d4c8fea83` |
-| Browser | `v0.1.16-dev.2` | `256733493119dca239ed28b5f19aaaae129da7c7` |
+| Browser | `v0.1.17-dev.1` | `372e59ef1a000409690a00cb06f740050b504975` |
 | Computer Use | `v0.1.6-dev.4` | `f349b40aebe221b019aed4a39bb8613f6ef1373b` |
 | Decision Engine | `v0.4.21` | `810f1c43a2de4c98377967bf2cc04bd33d0a9b46` |
 | GitHub MCP | 精确 commit | `5be9077d46bfed66b76843bbcc7bdc459990b3af` |
@@ -405,8 +405,8 @@ npm view <registry-package>@<精确版本> version dist.integrity
 
 | Release asset | SHA-256 |
 | --- | --- |
-| [Browser bridge tarball](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.16-dev.2/yuxianglin-dsh-bridge-browser-0.0.16-dev.2.tgz) | `adc797a216ecbd4ded3e430c6716c12483bc4d084278fd0d9f04aa780cc32be3` |
-| [Chrome extension zip](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.16-dev.2/dsh-browser-extension-0.1.16-dev.2.zip) | `09b105aaefca050cf57b59456129a1101c36bdbf8632fc29612690b6de687d11` |
+| [Browser bridge tarball](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.17-dev.1/yuxianglin-dsh-bridge-browser-0.0.17-dev.1.tgz) | `eecf6c33d07da7d6b9e0ae15355479a6e120be1d77fe9af6a18689f999ce9931` |
+| [Chrome extension zip](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.17-dev.1/dsh-browser-extension-0.1.17-dev.1.zip) | `03dda6d7c433e49d272ff3c3b7460da81745b4f0433bc736ad123f87094b7727` |
 | [ImageGen tarball](https://github.com/LiuRJ99/dsh-image-gen/releases/download/v0.5.15/dsh-image-gen-0.5.15.tgz) | `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` |
 
 fork 先查询默认分支上 `sync/upstream-main` 的 open PR，审完整正文、commits、files、reviews 和决策评论，
@@ -466,9 +466,10 @@ gh run list --repo <fork-owner/repo> --workflow sync-upstream.yml --limit 3
 
 这些插件的安装不止一条 `dsh plugin add`。
 
-- **Browser** —— 需要 bridge 与浏览器扩展同时就绪。检出精确 commit `256733493119dca239ed28b5f19aaaae129da7c7`，
+- **Browser** —— 需要 bridge 与浏览器扩展同时就绪。检出精确 commit `372e59ef1a000409690a00cb06f740050b504975`，
   冻结安装、构建 workspace、打包 bridge，再安装到 candidate profile；详见[源码构建](#适配插件源码构建)。
-  Chrome 加载 `extensions/dsh-browser/dist/`。本 Release 的扩展 manifest 为 `0.1.16`；需同时核对实际加载的扩展与 bridge `0.0.16-dev.2`。
+  Chrome 加载 `extensions/dsh-browser/dist/`，并核对扩展 manifest `0.1.17` 与配套 bridge `0.0.17-dev.1`。
+  bridge 声明的 DSH 兼容范围是 `>=0.2.0-rc.2`。
   `scripts/install.sh` 默认修改 `web` profile，本轮 candidate 验证使用显式打包安装步骤。
   没有完整 checkout 时，远程 convenience installer 会下载 `main`，这条路径不算固定安装。
   Firefox 需要单独运行 `pnpm --filter dsh-browser-extension run build:firefox` 并完成扩展 token 配置；本轮未验证 Firefox。
@@ -526,7 +527,7 @@ DSH_TEST_CLI="$DSH_VALIDATION_ROOT/runtime/node_modules/@deepseek-ai/dsh/lib/bin
 (cd packages/browser/bridge-browser && pnpm pack --pack-destination "$DSH_VALIDATION_ROOT/artifacts")
 ```
 
-Chrome 加载 `extensions/dsh-browser/dist/`，核对 manifest `0.1.16`。
+Chrome 加载 `extensions/dsh-browser/dist/`，核对 manifest `0.1.17`。
 smoke 使用完整官方 npm CLI，因为开发依赖副本可能缺少必需 runtime peer。
 不要修改 smoke 断言或让 installer 覆盖已有正式 Web profile。
 从 Release 安装时，将 checksum 已核对的 bridge tarball 下载到稳定本地路径，

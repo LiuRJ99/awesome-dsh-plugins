@@ -148,7 +148,7 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 | Plugin | Capability | Install from | Prerequisites |
 | --- | --- | --- | --- |
 | [`@LiuRJ99/dsh-cpa-plugin`](https://github.com/LiuRJ99/dsh-cpa-plugin) | CLIProxyAPI model provider, Codex Responses GPT routing, account/quota UI (including Kimi Code), speed modes, image-generation service | GitHub Release `v0.4.12` | DSH peer services; CPA endpoint and credentials configured by the user |
-| [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | Browser bridge tools and Chrome/Firefox extension integration | GitHub Release `v0.1.16-dev.2`: bridge tarball + Chrome extension zip; bridge `0.0.16-dev.2` | Matching bridge and Chrome extension assets; rebuild both only for source installation; Firefox needs a separate build and token setup |
+| [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | Browser bridge tools and Chrome/Firefox extension integration | GitHub Release `v0.1.17-dev.1`: bridge tarball + Chrome extension zip; bridge `0.0.17-dev.1` | Matching bridge and Chrome extension assets; rebuild both only for source installation; Firefox needs a separate build and token setup |
 | [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS app state, accessibility tree, screenshots, mouse/keyboard input, MCP server | GitHub Release `v0.1.6-dev.4` | macOS, Xcode Command Line Tools, a rebuilt native daemon, Accessibility and Screen Recording grants |
 | [`ds-bot` (DS Bot)](https://github.com/Fei2411/DS-Bot) | Persistent bot teams, Main Bots, bot-to-bot messages, group chats and memory | Exact registry version `0.3.8` | Host LLM, tools and Web services plus a configured model. Upstream npm package: install or update to the current registry version directly; no separate qualification round. Host peers are `*`. The bundle also selects the profile-wide `auto` search provider; see the DS Bot notes below |
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web sidebar, explorer, editor, terminal, Git and browser surfaces; `ctx.betterSidebar` service | Exact registry version `0.32.1` | Optional UI service for Taskboard and ImageGen; `0.32.1` declares DSH `^0.2.2-rc.2` peers (`0.32.0` adds the start-page takeover, Markdown previews and a side-chat overhaul; `0.32.1` adapts to DSH 0.2.2-rc.2 and adds illustrated plugin details), so an older Host should stay on `0.30.1` (`^0.2.2-rc.1`) or `0.28.2` (`^0.2.1-rc.1`); Taskboard and ImageGen declare minimum-only optional peers (`>=0.21.1`), so newer Sidebar releases are accepted without the optional-peer warning — see the consumer compatibility notes below |
@@ -451,7 +451,7 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 | Source | Target | Commit |
 | --- | --- | --- |
 | CPA | `v0.4.12` | `571e5f5631f6307728d04285a35db66d4c8fea83` |
-| Browser | `v0.1.16-dev.2` | `256733493119dca239ed28b5f19aaaae129da7c7` |
+| Browser | `v0.1.17-dev.1` | `372e59ef1a000409690a00cb06f740050b504975` |
 | Computer Use | `v0.1.6-dev.4` | `f349b40aebe221b019aed4a39bb8613f6ef1373b` |
 | Decision Engine | `v0.4.21` | `810f1c43a2de4c98377967bf2cc04bd33d0a9b46` |
 | GitHub MCP | Exact commit | `5be9077d46bfed66b76843bbcc7bdc459990b3af` |
@@ -465,8 +465,8 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 
 | Release asset | SHA-256 |
 | --- | --- |
-| [Browser bridge tarball](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.16-dev.2/yuxianglin-dsh-bridge-browser-0.0.16-dev.2.tgz) | `adc797a216ecbd4ded3e430c6716c12483bc4d084278fd0d9f04aa780cc32be3` |
-| [Chrome extension zip](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.16-dev.2/dsh-browser-extension-0.1.16-dev.2.zip) | `09b105aaefca050cf57b59456129a1101c36bdbf8632fc29612690b6de687d11` |
+| [Browser bridge tarball](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.17-dev.1/yuxianglin-dsh-bridge-browser-0.0.17-dev.1.tgz) | `eecf6c33d07da7d6b9e0ae15355479a6e120be1d77fe9af6a18689f999ce9931` |
+| [Chrome extension zip](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.17-dev.1/dsh-browser-extension-0.1.17-dev.1.zip) | `03dda6d7c433e49d272ff3c3b7460da81745b4f0433bc736ad123f87094b7727` |
 | [ImageGen tarball](https://github.com/LiuRJ99/dsh-image-gen/releases/download/v0.5.15/dsh-image-gen-0.5.15.tgz) | `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` |
 
 For forks, start with an open `sync/upstream-main` PR on the default branch. Read the complete
@@ -531,9 +531,10 @@ Rules:
 
 These need more than a `dsh plugin add`.
 
-- **Browser** — both bridge and browser extension must be ready. Check out exact commit `256733493119dca239ed28b5f19aaaae129da7c7`,
+- **Browser** — both bridge and browser extension must be ready. Check out exact commit `372e59ef1a000409690a00cb06f740050b504975`,
   install with a frozen lockfile, build the workspace, pack the bridge and add it to a candidate profile; see [source builds](#adapted-plugin-source-builds).
-  Load Chrome's `extensions/dsh-browser/dist/`. The release extension manifest is `0.1.16`; verify the loaded extension as well as bridge `0.0.16-dev.2`.
+  Load `extensions/dsh-browser/dist/` in Chrome and verify manifest `0.1.17` with bridge `0.0.17-dev.1`.
+  The bridge declares DSH compatibility `>=0.2.0-rc.2`.
   `scripts/install.sh` modifies the `web` profile by default; use the explicit build/pack path for candidate validation.
   Its remote convenience fallback downloads unpinned `main`. Firefox needs a separate `pnpm --filter dsh-browser-extension run build:firefox` build and token setup and was not tested in this round.
 - **ImageGen** — to reproduce its build, build CPA from its exact `v0.4.12` tag first, then ImageGen from
@@ -604,7 +605,7 @@ DSH_TEST_CLI="$DSH_VALIDATION_ROOT/runtime/node_modules/@deepseek-ai/dsh/lib/bin
 (cd packages/browser/bridge-browser && pnpm pack --pack-destination "$DSH_VALIDATION_ROOT/artifacts")
 ```
 
-Load `extensions/dsh-browser/dist/` in Chrome and verify manifest `0.1.16`. The smoke test uses
+Load `extensions/dsh-browser/dist/` in Chrome and verify manifest `0.1.17`. The smoke test uses
 the complete official npm CLI because the development dependency may lack required runtime peers.
 Do not replace smoke assertions or run the installer against an existing formal Web profile.
 For release installation, download the checksum-verified bridge tarball to a stable local path
