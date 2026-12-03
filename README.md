@@ -156,7 +156,6 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 | [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` tools and the `open-record-replay` skill for recording a demonstrated desktop workflow | GitHub Release `v0.3.3-dev.3` | macOS and Xcode Command Line Tools; exact fork [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) tag `v0.1.1`, wired through a profile patch |
 | [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token usage, statistics, billing-plan detection and spend views | GitHub Release `v0.6.7-dev.4` | DSH session, credentials and Web UI peer services |
 | [`dsh-taskboard`](https://github.com/LiuRJ99/dsh-taskboard-cloader) | Host-authoritative tasks, task tools, workspace claims, scheduling and kanban UI | GitHub Release `v0.7.13` | Optional Better Sidebar integration (minimum-only peer `>=0.21.1`); publishes capability metadata to Lazy Gate. `0.7.13` validates task-list filters and refuses moving or deleting a task held by another session |
-| [`dsh-tool-lazy-gate`](https://github.com/LiuRJ99/dsh-tool-lazy-gate) | Session-scoped gating for browser and computer-use by default, plus configured Taskboard/recorder families | GitHub Release `v0.1.10` | Browser/computer are built-in defaults; Taskboard and Record/Replay require capability config plus the adapted skill metadata; includes the Web connection workaround |
 
 ### Legacy and archived plugins
 
@@ -168,6 +167,7 @@ the installation example below.
 | [`@LiuRJ99/dsh-cpa-plugin`](https://github.com/LiuRJ99/dsh-cpa-plugin) | CLIProxyAPI model provider, Codex Responses GPT routing, account/quota UI, speed modes, image-generation service | Archived GitHub Release `v0.4.12` | **Archived / frozen**: unmaintained; upstream sync is disabled and the fork no longer tracks upstream releases |
 | [`dsh-image-gen`](https://github.com/LiuRJ99/dsh-image-gen) | CPA-backed image generation, model catalog, image editing, Gallery and workspace save | Archived GitHub Release `v0.5.15` tarball asset; SHA-256 `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` | **Archived / frozen**: unmaintained (depends on archived CPA `>=0.4.0`); upstream sync is disabled and the fork no longer tracks upstream releases |
 | [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS app state, accessibility tree, screenshots, mouse/keyboard input, MCP server | Archived GitHub Release `v0.1.6-dev.4` | **Archived / frozen**: replaced by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` or DS Bot Computer Use). Upstream sync is disabled and the fork no longer tracks upstream releases |
+| [`dsh-tool-lazy-gate`](https://github.com/LiuRJ99/dsh-tool-lazy-gate) | Session-scoped gating for browser and computer-use by default, plus configured Taskboard/recorder families | Archived GitHub Release `v0.1.10` | **Archived / frozen**: unmaintained; repository is archived and no longer tracked |
 | [`dsh-sandbox-schema-shim`](https://github.com/xiaohj233/dsh-compat-shims) | Removes redundant sandbox fields from model-facing tool schemas | Git tag `sandbox-schema-shim-v0.1.1`, package path `/packages/sandbox-schema-shim` | Requires the older prompt-assembly tool-schema API. **Incompatible with official DSH `0.2.1-rc.4`**; remove or disable it on that Host |
 
 On official DSH `0.2.1-rc.4`, tool declarations are attached after the
@@ -252,8 +252,6 @@ dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-spend#v0.6.7-dev.4"
 dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-taskboard-cloader#v0.7.13"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-tool-lazy-gate#v0.1.10"
 
 # Inspect the composed candidate before promoting it.
 dsh --profile <candidate-profile> --dump-config
@@ -454,7 +452,7 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 | Sandbox shim | `sandbox-schema-shim-v0.1.1` | `ba4088c1a7b77b1c73fd5d5438f46800720d6bcd` |
 | Spend | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
 | Taskboard | `v0.7.13` | `0c939a30420a2e17dcf20925dc838f2ee823cd7d` |
-| Lazy Gate | `v0.1.10` | `4f1bb51fa9a48c578a8839a00e3b6170c66b962a` |
+| Lazy Gate (archived) | `v0.1.10` | `4f1bb51fa9a48c578a8839a00e3b6170c66b962a` |
 | Recorder helper | `v0.1.1` | `91188499023cbce9f56c11b58f71bc7e8298a33d` |
 
 | Release asset | SHA-256 |

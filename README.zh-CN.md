@@ -130,7 +130,6 @@ Git 交付条目使用 tag/commit，ImageGen 使用经过校验的 release tarba
 | [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` 工具与 `open-record-replay` skill，用于录制并回放桌面操作 | GitHub Release `v0.3.3-dev.3` | macOS 与 Xcode Command Line Tools；使用精确的 fork 版 [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) tag `v0.1.1`，通过 profile patch 指定 |
 | [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token 用量、统计、计费计划识别和费用视图 | GitHub Release `v0.6.7-dev.4` | DSH session、credentials 和 Web UI peer 服务 |
 | [`dsh-taskboard`](https://github.com/LiuRJ99/dsh-taskboard-cloader) | Host 权威任务、任务工具、工作区认领、调度和看板 UI | GitHub Release `v0.7.13` | Better Sidebar 为可选集成（peer 只写最低要求 `>=0.21.1`）；向 Lazy Gate 发布能力元数据。`0.7.13` 校验任务列表过滤参数，并禁止移动/删除其他会话持有的任务 |
-| [`dsh-tool-lazy-gate`](https://github.com/LiuRJ99/dsh-tool-lazy-gate) | 默认门控 browser 与 computer-use，并可按配置门控 Taskboard/录制器工具族 | GitHub Release `v0.1.10` | browser/computer 是内置默认；Taskboard 与 Record/Replay 需要 capability 配置和 adapted skill 元数据；包含 Web connection workaround |
 
 ### 旧兼容与已归档插件
 
@@ -141,6 +140,7 @@ Git 交付条目使用 tag/commit，ImageGen 使用经过校验的 release tarba
 | [`@LiuRJ99/dsh-cpa-plugin`](https://github.com/LiuRJ99/dsh-cpa-plugin) | CLIProxyAPI 模型供应商、GPT/Codex Responses 路由、账号/配额界面、速度模式、图片生成服务 | 已归档 GitHub Release `v0.4.12` | **已封版归档**：不再维护；上游同步已停用，fork 不再跟随上游迭代 |
 | [`dsh-image-gen`](https://github.com/LiuRJ99/dsh-image-gen) | CPA 图片生成、图片模型目录、图片编辑、Gallery 和工作区保存 | 已归档 GitHub Release `v0.5.15` tarball asset；SHA-256 `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` | **已封版归档**：不再维护（依赖已归档的 CPA `>=0.4.0`）；上游同步已停用，fork 不再跟随上游迭代 |
 | [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS 应用状态、Accessibility Tree、截图、鼠标键盘输入、MCP 服务 | 已归档 GitHub Release `v0.1.6-dev.4` | **已封版归档**：已由官方 DSH Computer Use（`@deepseek-ai/dsh-cua-bundle` 或 DS Bot 电脑操作）替代；上游同步已停用，fork 不再跟随上游迭代 |
+| [`dsh-tool-lazy-gate`](https://github.com/LiuRJ99/dsh-tool-lazy-gate) | 默认门控 browser 与 computer-use，并可按配置门控 Taskboard/录制器工具族 | 已归档 GitHub Release `v0.1.10` | **已封版归档**：不再维护，仓库已归档并不再纳入巡检 |
 | [`dsh-sandbox-schema-shim`](https://github.com/xiaohj233/dsh-compat-shims) | 清理模型侧工具 schema 中多余的沙箱字段 | Git tag `sandbox-schema-shim-v0.1.1`，package path `/packages/sandbox-schema-shim` | 依赖旧的 prompt 装配工具 schema API。**与官方 DSH `0.2.1-rc.4` 不兼容**；在该 Host 上须移除或禁用 |
 
 在官方 DSH `0.2.1-rc.4` 上，工具声明在 `system-prompt/assemble` waterfall 之后才挂载。
@@ -218,8 +218,6 @@ dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-spend#v0.6.7-dev.4"
 dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-taskboard-cloader#v0.7.13"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-tool-lazy-gate#v0.1.10"
 
 # 迁移前检查组合后的 candidate。
 dsh --profile <candidate-profile> --dump-config
@@ -395,7 +393,7 @@ npm view <registry-package>@<精确版本> version dist.integrity
 | Sandbox shim | `sandbox-schema-shim-v0.1.1` | `ba4088c1a7b77b1c73fd5d5438f46800720d6bcd` |
 | Spend | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
 | Taskboard | `v0.7.13` | `0c939a30420a2e17dcf20925dc838f2ee823cd7d` |
-| Lazy Gate | `v0.1.10` | `4f1bb51fa9a48c578a8839a00e3b6170c66b962a` |
+| Lazy Gate（已归档） | `v0.1.10` | `4f1bb51fa9a48c578a8839a00e3b6170c66b962a` |
 | 录制器 helper | `v0.1.1` | `91188499023cbce9f56c11b58f71bc7e8298a33d` |
 
 | Release asset | SHA-256 |
