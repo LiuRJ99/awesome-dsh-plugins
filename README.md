@@ -151,8 +151,6 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 | [`dsh-decision-engine`](https://github.com/LiuRJ99/dsh-decision-engine) | Model-agnostic low-latency decision layer for DSH: pluggable Decision Engine and Providers, finite-candidate decision protocol, and Browser / Computer / Custom environment adapters | GitHub Release `v0.4.21` | DSH peer services; optional pinned SDK `@receptron/laya@0.1.1` for local inference; requires corresponding host tools/plugins if browser/computer adapters are enabled |
 | [`dsh-github-mcp`](https://github.com/GitRuozhi/dsh-github-mcp) | Official GitHub MCP server bridge (`mcp__github__*`) plus a REST file reader | Exact Git commit `5be9077d46bfed66b76843bbcc7bdc459990b3af` (upstream publishes no tags) | `GITHUB_TOKEN` in the DSH process environment; DSH commonly loads it from `$DSH_HOME/.env` |
 | [`dsh-mobile`](https://github.com/saya-ch/dsh-mobile) | Access to DSH sessions from a mobile device | Exact registry version `0.7.1` | Node `^22.19 || >=24`; optional React peer `^18.2.0`. LAN and remote access have separate controls; paired devices are fully trusted and remote is off by default. Preserve the private CA and paired-device store. Android App and plugin versions are independent from plugin `0.6.2` onward. Upstream `0.8.x`/`0.9.x` raise its React peer to `^19.3` and is not pinned here. See the Mobile qualification and diagnostics limit below |
-| [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` tools and the `open-record-replay` skill for recording a demonstrated desktop workflow | GitHub Release `v0.3.3-dev.3` | macOS and Xcode Command Line Tools; exact fork [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) tag `v0.1.1`, wired through a profile patch |
-| [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token usage, statistics, billing-plan detection and spend views | GitHub Release `v0.6.7-dev.4` | DSH session, credentials and Web UI peer services |
 | [`dsh-taskboard`](https://github.com/cloader/dsh-taskboard) | Host-authoritative tasks, task tools, workspace claims, dependencies, scheduling and kanban UI | Exact registry version `0.10.2` | Upstream npm package (replaces archived fork `LiuRJ99/dsh-taskboard-cloader`); requires DSH `>=0.2.2-rc.3` and Node `>=24.9.0`, uses official DSH panels (`slots`) |
 
 ### Legacy and archived plugins
@@ -166,6 +164,8 @@ the installation example below.
 | [`dsh-image-gen`](https://github.com/LiuRJ99/dsh-image-gen) | CPA-backed image generation, model catalog, image editing, Gallery and workspace save | Archived GitHub Release `v0.5.15` tarball asset; SHA-256 `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` | **Archived / frozen**: unmaintained (depends on archived CPA `>=0.4.0`); upstream sync is disabled and the fork no longer tracks upstream releases |
 | [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS app state, accessibility tree, screenshots, mouse/keyboard input, MCP server | Archived GitHub Release `v0.1.6-dev.4` | **Archived / frozen**: replaced by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` or DS Bot Computer Use). Upstream sync is disabled and the fork no longer tracks upstream releases |
 | [`dsh-tool-lazy-gate`](https://github.com/LiuRJ99/dsh-tool-lazy-gate) | Session-scoped gating for browser and computer-use by default, plus configured Taskboard/recorder families | Archived GitHub Release `v0.1.10` | **Archived / frozen**: unmaintained; repository is archived and no longer tracked |
+| [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` tools and the `open-record-replay` skill for recording a demonstrated desktop workflow | Frozen GitHub Release `v0.3.3-dev.3` (+ [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) `v0.1.1`) | **Unmaintained / frozen**: upstream sync workflow disabled; fork no longer tracks upstream |
+| [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token usage, statistics, billing-plan detection and spend views | Frozen GitHub Release `v0.6.7-dev.4` | **Unmaintained / frozen**: upstream sync workflow disabled; fork no longer tracks upstream |
 | [`dsh-sandbox-schema-shim`](https://github.com/xiaohj233/dsh-compat-shims) | Removes redundant sandbox fields from model-facing tool schemas | Git tag `sandbox-schema-shim-v0.1.1`, package path `/packages/sandbox-schema-shim` | Requires the older prompt-assembly tool-schema API. **Incompatible with official DSH `0.2.1-rc.4`**; remove or disable it on that Host |
 
 On official DSH `0.2.1-rc.4`, tool declarations are attached after the
@@ -245,10 +245,6 @@ dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-decision-engine#v0.4.21"
 dsh plugin --profile <candidate-profile> add \
   "github:GitRuozhi/dsh-github-mcp#5be9077d46bfed66b76843bbcc7bdc459990b3af"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-record-replay#v0.3.3-dev.3"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-spend#v0.6.7-dev.4"
 
 # Inspect the composed candidate before promoting it.
 dsh --profile <candidate-profile> --dump-config
@@ -445,9 +441,9 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 | Decision Engine | `v0.4.21` | `810f1c43a2de4c98377967bf2cc04bd33d0a9b46` |
 | GitHub MCP | Exact commit | `5be9077d46bfed66b76843bbcc7bdc459990b3af` |
 | ImageGen (archived) | `v0.5.15` | `bbb7420c13982a57550bf892150b456001ca7bec` |
-| Record/Replay | `v0.3.3-dev.3` | `f1e2dc1f8f4fc29e20edce6036740688494ee553` |
+| Record/Replay (unmaintained) | `v0.3.3-dev.3` | `f1e2dc1f8f4fc29e20edce6036740688494ee553` |
 | Sandbox shim | `sandbox-schema-shim-v0.1.1` | `ba4088c1a7b77b1c73fd5d5438f46800720d6bcd` |
-| Spend | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
+| Spend (unmaintained) | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
 | Taskboard fork (archived) | `v0.7.13` | `0c939a30420a2e17dcf20925dc838f2ee823cd7d` |
 | Lazy Gate (archived) | `v0.1.10` | `4f1bb51fa9a48c578a8839a00e3b6170c66b962a` |
 | Recorder helper | `v0.1.1` | `91188499023cbce9f56c11b58f71bc7e8298a33d` |
@@ -497,13 +493,13 @@ Assess each upstream release against the host you actually run before adopting i
 | Fork | Upstream | Notes |
 | --- | --- | --- |
 | `dsh-cpa-plugin` (archived) | `router-for-me/dsh-cliproxyapi-provider` | **Archived / frozen at `v0.4.12`**: upstream sync disabled; fork is no longer maintained |
-| `dsh-spend` | `nonewind/dsh-spend` | The fork preserves explicit DSH compatibility and UI fixes; query upstream versions from their public sources |
+| `dsh-spend` (unmaintained) | `nonewind/dsh-spend` | **Unmaintained / frozen at `v0.6.7-dev.4`**: upstream sync workflow disabled; fork no longer tracks upstream |
 | `dsh-computer-use` (archived) | `geohotstan/dsh-computer-use` | **Archived / frozen at `v0.1.6-dev.4`**: upstream sync disabled; superseded by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` / DS Bot Computer Use) |
-| `dsh-record-replay` | `humblebanana/dsh-record-replay` | The fork preserves target Host types and gate integration, and depends on the exact `v0.1.1` tag of [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) for the recorder CLI |
+| `dsh-record-replay` (unmaintained) | `humblebanana/dsh-record-replay` | **Unmaintained / frozen at `v0.3.3-dev.3`**: upstream sync workflow disabled; fork no longer tracks upstream (paired with [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) `v0.1.1`) |
 | `dsh-taskboard-cloader` (archived) | `cloader/dsh-taskboard` | **Archived / frozen at `v0.7.13`**: upstream sync disabled; catalog now tracks the upstream npm package `dsh-taskboard` (`0.10.2`) directly |
 | `dsh-browser` | `Lum1104/dsh-browser` | Historical fork tag `v0.1.11` includes the fork installer and Host fixes plus rich-text input, bridge-restart resume, dependency-security fixes, prioritized controls for visible dialogs, and opt-in scoped discovery of non-semantic controls |
 | `dsh-image-gen` (archived) | `shanliuling/dsh-image-gen` | **Archived / frozen at `v0.5.15`**: upstream sync disabled; fork is no longer maintained |
-| `open-record-replay` (helper CLI) | `humblebanana/open-record-replay` | The fork fixes foreign-cwd CLI behavior and native build targets; it is not a separate DSH plugin |
+| `open-record-replay` (helper CLI, unmaintained) | `humblebanana/open-record-replay` | **Unmaintained / frozen at `v0.1.1`**: helper CLI fork paired with `dsh-record-replay`; not a separate DSH plugin |
 
 Query open `sync/upstream-main` PRs first. Review their full bodies, commits, files and decision comments before local fetch/diff or trial merges.
 A successful sync workflow does not prove upstream was absorbed. See [release and upstream checks](#release-and-upstream-checks).

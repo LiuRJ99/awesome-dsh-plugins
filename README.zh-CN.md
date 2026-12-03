@@ -125,8 +125,6 @@ dsh --profile <profile> --dump-config
 | [`dsh-decision-engine`](https://github.com/LiuRJ99/dsh-decision-engine) | 面向 DSH 的模型中立低延迟决策层：提供可插拔决策引擎与 Provider、有限候选集决策协议，以及 Browser / Computer / Custom 环境适配器 | GitHub Release `v0.4.21` | DSH peer 服务；可选固定 SDK `@receptron/laya@0.1.1` 提供本地推理；若启用 browser/computer 适配器需相应宿主工具/插件支持 |
 | [`dsh-github-mcp`](https://github.com/GitRuozhi/dsh-github-mcp) | GitHub 官方 MCP server 桥接（`mcp__github__*`）与 REST 文件读取 | 精确 Git commit `5be9077d46bfed66b76843bbcc7bdc459990b3af`（上游未发布 tag） | DSH 进程环境中的 `GITHUB_TOKEN`；DSH 通常从 `$DSH_HOME/.env` 加载 |
 | [`dsh-mobile`](https://github.com/saya-ch/dsh-mobile) | 从移动设备访问 DSH 会话 | registry 精确版本 `0.7.1` | Node `^22.19 || >=24`；可选 React peer `^18.2.0`。局域网与远程访问分别控制，配对设备完全受信，远程默认关闭；升级时保留私有 CA 和已配对设备存储。自插件 `0.6.2` 起，Android App 与插件独立编号。上游 `0.8.x`/`0.9.x` 的 React peer 升到 `^19.3`，未在此固定；验收范围及诊断接口限制见下文 |
-| [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` 工具与 `open-record-replay` skill，用于录制并回放桌面操作 | GitHub Release `v0.3.3-dev.3` | macOS 与 Xcode Command Line Tools；使用精确的 fork 版 [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) tag `v0.1.1`，通过 profile patch 指定 |
-| [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token 用量、统计、计费计划识别和费用视图 | GitHub Release `v0.6.7-dev.4` | DSH session、credentials 和 Web UI peer 服务 |
 | [`dsh-taskboard`](https://github.com/cloader/dsh-taskboard) | Host 权威任务、任务工具、工作区认领、任务依赖、调度和看板 UI | registry 精确版本 `0.10.2` | 上游 npm 包（替代已归档 fork `LiuRJ99/dsh-taskboard-cloader`）；要求 DSH `>=0.2.2-rc.3` 与 Node `>=24.9.0`，使用 DSH 官方面板（`slots`） |
 
 ### 旧兼容与已归档插件
@@ -139,6 +137,8 @@ dsh --profile <profile> --dump-config
 | [`dsh-image-gen`](https://github.com/LiuRJ99/dsh-image-gen) | CPA 图片生成、图片模型目录、图片编辑、Gallery 和工作区保存 | 已归档 GitHub Release `v0.5.15` tarball asset；SHA-256 `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` | **已封版归档**：不再维护（依赖已归档的 CPA `>=0.4.0`）；上游同步已停用，fork 不再跟随上游迭代 |
 | [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS 应用状态、Accessibility Tree、截图、鼠标键盘输入、MCP 服务 | 已归档 GitHub Release `v0.1.6-dev.4` | **已封版归档**：已由官方 DSH Computer Use（`@deepseek-ai/dsh-cua-bundle` 或 DS Bot 电脑操作）替代；上游同步已停用，fork 不再跟随上游迭代 |
 | [`dsh-tool-lazy-gate`](https://github.com/LiuRJ99/dsh-tool-lazy-gate) | 默认门控 browser 与 computer-use，并可按配置门控 Taskboard/录制器工具族 | 已归档 GitHub Release `v0.1.10` | **已封版归档**：不再维护，仓库已归档并不再纳入巡检 |
+| [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` 工具与 `open-record-replay` skill，用于录制并回放桌面操作 | 冻结 GitHub Release `v0.3.3-dev.3`（+ [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) `v0.1.1`） | **停止维护**：上游同步 Action 已停用，fork 不再跟随上游迭代 |
+| [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token 用量、统计、计费计划识别和费用视图 | 冻结 GitHub Release `v0.6.7-dev.4` | **停止维护**：上游同步 Action 已停用，fork 不再跟随上游迭代 |
 | [`dsh-sandbox-schema-shim`](https://github.com/xiaohj233/dsh-compat-shims) | 清理模型侧工具 schema 中多余的沙箱字段 | Git tag `sandbox-schema-shim-v0.1.1`，package path `/packages/sandbox-schema-shim` | 依赖旧的 prompt 装配工具 schema API。**与官方 DSH `0.2.1-rc.4` 不兼容**；在该 Host 上须移除或禁用 |
 
 在官方 DSH `0.2.1-rc.4` 上，工具声明在 `system-prompt/assemble` waterfall 之后才挂载。
@@ -211,10 +211,6 @@ dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-decision-engine#v0.4.21"
 dsh plugin --profile <candidate-profile> add \
   "github:GitRuozhi/dsh-github-mcp#5be9077d46bfed66b76843bbcc7bdc459990b3af"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-record-replay#v0.3.3-dev.3"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-spend#v0.6.7-dev.4"
 
 # 迁移前检查组合后的 candidate。
 dsh --profile <candidate-profile> --dump-config
@@ -386,9 +382,9 @@ npm view <registry-package>@<精确版本> version dist.integrity
 | Decision Engine | `v0.4.21` | `810f1c43a2de4c98377967bf2cc04bd33d0a9b46` |
 | GitHub MCP | 精确 commit | `5be9077d46bfed66b76843bbcc7bdc459990b3af` |
 | ImageGen（已归档） | `v0.5.15` | `bbb7420c13982a57550bf892150b456001ca7bec` |
-| Record/Replay | `v0.3.3-dev.3` | `f1e2dc1f8f4fc29e20edce6036740688494ee553` |
+| Record/Replay（停止维护） | `v0.3.3-dev.3` | `f1e2dc1f8f4fc29e20edce6036740688494ee553` |
 | Sandbox shim | `sandbox-schema-shim-v0.1.1` | `ba4088c1a7b77b1c73fd5d5438f46800720d6bcd` |
-| Spend | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
+| Spend（停止维护） | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
 | Taskboard fork（已归档） | `v0.7.13` | `0c939a30420a2e17dcf20925dc838f2ee823cd7d` |
 | Lazy Gate（已归档） | `v0.1.10` | `4f1bb51fa9a48c578a8839a00e3b6170c66b962a` |
 | 录制器 helper | `v0.1.1` | `91188499023cbce9f56c11b58f71bc7e8298a33d` |
@@ -434,13 +430,13 @@ gh run list --repo <fork-owner/repo> --workflow sync-upstream.yml --limit 3
 | Fork | 上游 | 说明 |
 | --- | --- | --- |
 | `dsh-cpa-plugin`（已归档） | `router-for-me/dsh-cliproxyapi-provider` | **已封版归档于 `v0.4.12`**：上游同步已停用，fork 不再维护 |
-| `dsh-spend` | `nonewind/dsh-spend` | fork 保留明确的 DSH 兼容范围与 UI 集成修复；上游版本从公开来源现场查询 |
+| `dsh-spend`（停止维护） | `nonewind/dsh-spend` | **停止维护（冻结于 `v0.6.7-dev.4`）**：上游同步 Action 已停用，fork 不再跟随上游 |
 | `dsh-computer-use`（已归档） | `geohotstan/dsh-computer-use` | **已封版归档于 `v0.1.6-dev.4`**：上游同步已停用，由官方 DSH Computer Use（`@deepseek-ai/dsh-cua-bundle` / DS Bot 电脑操作）替代 |
-| `dsh-record-replay` | `humblebanana/dsh-record-replay` | fork 保留目标 Host 类型与门禁适配，并依赖 [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) 的精确 `v0.1.1` tag 提供录制 CLI |
+| `dsh-record-replay`（停止维护） | `humblebanana/dsh-record-replay` | **停止维护（冻结于 `v0.3.3-dev.3`）**：上游同步 Action 已停用，fork 不再跟随上游（配套 [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) `v0.1.1`） |
 | `dsh-taskboard-cloader`（已归档） | `cloader/dsh-taskboard` | **已封版归档于 `v0.7.13`**：上游同步已停用，目录改为直接跟随上游 npm 包 `dsh-taskboard`（`0.10.2`） |
 | `dsh-browser` | `Lum1104/dsh-browser` | 历史 fork tag `v0.1.11` 保留本 fork 安装器和 Host 修复，并加入富文本输入、桥重启会话恢复、依赖安全修复、可见对话框优先排序、「不读页面上没渲染的内容」的正文提取修复，以及可按任务开启的非语义控件发现 |
 | `dsh-image-gen`（已归档） | `shanliuling/dsh-image-gen` | **已封版归档于 `v0.5.15`**：上游同步已停用，fork 不再维护 |
-| `open-record-replay`（辅助 CLI） | `humblebanana/open-record-replay` | fork 固定录制 CLI 的外部 cwd 行为、native 构建目标；它不是独立 DSH 插件 |
+| `open-record-replay`（辅助 CLI，停止维护） | `humblebanana/open-record-replay` | **停止维护（冻结于 `v0.1.1`）**：配套 `dsh-record-replay` 的录制 CLI fork，非独立 DSH 插件 |
 
 每个 fork 先查询 `sync/upstream-main` 的 open PR；有 PR 时审完整正文、commits、files 和决策评论，不先做本地 fetch/diff/试合并。
 同步 workflow 成功不代表内容已经吸收。检查步骤见[发布与上游检查](#发布与上游检查)。
