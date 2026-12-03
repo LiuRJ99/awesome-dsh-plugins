@@ -119,14 +119,12 @@ project — same name, different code:
 
 | Bare name | Resolves to | Authoritative source |
 | --- | --- | --- |
-| `dsh-taskboard` | `cloader/dsh-taskboard` | `LiuRJ99/dsh-taskboard-cloader` |
 | `dsh-spend` | `nonewind/dsh-spend` | `LiuRJ99/dsh-spend` |
-| `dsh-image-gen` | `shanliuling/dsh-image-gen` | `LiuRJ99/dsh-image-gen` |
 | `dsh-github-mcp` | `ZIye1208/dsh-github-mcp` | `GitRuozhi/dsh-github-mcp` |
 
-Never install these by bare name. Use the pinned source in the catalog table
-below — a Git tag/commit for the Git-delivered entries, or the verified release
-tarball for ImageGen — before typing any `dsh plugin add` command.
+Never install these by bare name. Use the pinned Git tag/commit in the catalog
+table below before typing any `dsh plugin add` command. (`dsh-taskboard` now
+tracks the upstream npm package directly after its fork was archived.)
 
 ## Installing from a Git host
 
@@ -155,7 +153,7 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 | [`dsh-mobile`](https://github.com/saya-ch/dsh-mobile) | Access to DSH sessions from a mobile device | Exact registry version `0.7.1` | Node `^22.19 || >=24`; optional React peer `^18.2.0`. LAN and remote access have separate controls; paired devices are fully trusted and remote is off by default. Preserve the private CA and paired-device store. Android App and plugin versions are independent from plugin `0.6.2` onward. Upstream `0.8.x`/`0.9.x` raise its React peer to `^19.3` and is not pinned here. See the Mobile qualification and diagnostics limit below |
 | [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` tools and the `open-record-replay` skill for recording a demonstrated desktop workflow | GitHub Release `v0.3.3-dev.3` | macOS and Xcode Command Line Tools; exact fork [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) tag `v0.1.1`, wired through a profile patch |
 | [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token usage, statistics, billing-plan detection and spend views | GitHub Release `v0.6.7-dev.4` | DSH session, credentials and Web UI peer services |
-| [`dsh-taskboard`](https://github.com/LiuRJ99/dsh-taskboard-cloader) | Host-authoritative tasks, task tools, workspace claims, scheduling and kanban UI | GitHub Release `v0.7.13` | Optional Better Sidebar integration (minimum-only peer `>=0.21.1`); publishes capability metadata to Lazy Gate. `0.7.13` validates task-list filters and refuses moving or deleting a task held by another session |
+| [`dsh-taskboard`](https://github.com/cloader/dsh-taskboard) | Host-authoritative tasks, task tools, workspace claims, dependencies, scheduling and kanban UI | Exact registry version `0.10.2` | Upstream npm package (replaces archived fork `LiuRJ99/dsh-taskboard-cloader`); requires DSH `>=0.2.2-rc.3` and Node `>=24.9.0`, uses official DSH panels (`slots`) |
 
 ### Legacy and archived plugins
 
@@ -236,6 +234,7 @@ These commands use only public, exact sources:
 ```bash
 # Exact registry versions.
 dsh plugin --profile <candidate-profile> add dsh-better-sidebar@0.33.0
+dsh plugin --profile <candidate-profile> add dsh-taskboard@0.10.2
 # Optional: phone access works with both Desktop and Web profiles.
 dsh plugin --profile <candidate-profile> add dsh-mobile@0.7.1
 # Optional: persistent bot teams using Host-configured models.
@@ -250,8 +249,6 @@ dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-record-replay#v0.3.3-dev.3"
 dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-spend#v0.6.7-dev.4"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-taskboard-cloader#v0.7.13"
 
 # Inspect the composed candidate before promoting it.
 dsh --profile <candidate-profile> --dump-config
@@ -451,7 +448,7 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 | Record/Replay | `v0.3.3-dev.3` | `f1e2dc1f8f4fc29e20edce6036740688494ee553` |
 | Sandbox shim | `sandbox-schema-shim-v0.1.1` | `ba4088c1a7b77b1c73fd5d5438f46800720d6bcd` |
 | Spend | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
-| Taskboard | `v0.7.13` | `0c939a30420a2e17dcf20925dc838f2ee823cd7d` |
+| Taskboard fork (archived) | `v0.7.13` | `0c939a30420a2e17dcf20925dc838f2ee823cd7d` |
 | Lazy Gate (archived) | `v0.1.10` | `4f1bb51fa9a48c578a8839a00e3b6170c66b962a` |
 | Recorder helper | `v0.1.1` | `91188499023cbce9f56c11b58f71bc7e8298a33d` |
 
@@ -503,7 +500,7 @@ Assess each upstream release against the host you actually run before adopting i
 | `dsh-spend` | `nonewind/dsh-spend` | The fork preserves explicit DSH compatibility and UI fixes; query upstream versions from their public sources |
 | `dsh-computer-use` (archived) | `geohotstan/dsh-computer-use` | **Archived / frozen at `v0.1.6-dev.4`**: upstream sync disabled; superseded by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` / DS Bot Computer Use) |
 | `dsh-record-replay` | `humblebanana/dsh-record-replay` | The fork preserves target Host types and gate integration, and depends on the exact `v0.1.1` tag of [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) for the recorder CLI |
-| `dsh-taskboard` | `cloader/dsh-taskboard` | Preserve recurring session reuse, Sidebar integration, attachments, data-directory migration, multi-repo permissions, durable FIFO and scheduling enhancements. Reviewed PR #7 and upstream through `bf9f35eee24893ac9f4ac10e6783780e0aec9387`; this compatibility release defers ZenTao/TAPD and unrelated UI expansion, and preserves explicit errors when a selected session is unavailable. The evaluation PR remains open |
+| `dsh-taskboard-cloader` (archived) | `cloader/dsh-taskboard` | **Archived / frozen at `v0.7.13`**: upstream sync disabled; catalog now tracks the upstream npm package `dsh-taskboard` (`0.10.2`) directly |
 | `dsh-browser` | `Lum1104/dsh-browser` | Historical fork tag `v0.1.11` includes the fork installer and Host fixes plus rich-text input, bridge-restart resume, dependency-security fixes, prioritized controls for visible dialogs, and opt-in scoped discovery of non-semantic controls |
 | `dsh-image-gen` (archived) | `shanliuling/dsh-image-gen` | **Archived / frozen at `v0.5.15`**: upstream sync disabled; fork is no longer maintained |
 | `open-record-replay` (helper CLI) | `humblebanana/open-record-replay` | The fork fixes foreign-cwd CLI behavior and native build targets; it is not a separate DSH plugin |

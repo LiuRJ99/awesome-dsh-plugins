@@ -96,13 +96,11 @@ dsh --profile <profile> --dump-config
 
 | 裸包名 | 实际会装到 | 权威来源 |
 | --- | --- | --- |
-| `dsh-taskboard` | `cloader/dsh-taskboard` | `LiuRJ99/dsh-taskboard-cloader` |
 | `dsh-spend` | `nonewind/dsh-spend` | `LiuRJ99/dsh-spend` |
-| `dsh-image-gen` | `shanliuling/dsh-image-gen` | `LiuRJ99/dsh-image-gen` |
 | `dsh-github-mcp` | `ZIye1208/dsh-github-mcp` | `GitRuozhi/dsh-github-mcp` |
 
-这四个绝不能按裸包名安装。执行任何 `dsh plugin add` 之前，先看下方目录表中的固定来源：
-Git 交付条目使用 tag/commit，ImageGen 使用经过校验的 release tarball。
+这两个绝不能按裸包名安装。执行任何 `dsh plugin add` 之前，先看下方目录表中的固定 Git tag/commit。
+（`dsh-taskboard` 的自维护 fork 已归档，现直接跟随上游 npm 包。）
 
 ## 从 Git 主机安装
 
@@ -129,7 +127,7 @@ Git 交付条目使用 tag/commit，ImageGen 使用经过校验的 release tarba
 | [`dsh-mobile`](https://github.com/saya-ch/dsh-mobile) | 从移动设备访问 DSH 会话 | registry 精确版本 `0.7.1` | Node `^22.19 || >=24`；可选 React peer `^18.2.0`。局域网与远程访问分别控制，配对设备完全受信，远程默认关闭；升级时保留私有 CA 和已配对设备存储。自插件 `0.6.2` 起，Android App 与插件独立编号。上游 `0.8.x`/`0.9.x` 的 React peer 升到 `^19.3`，未在此固定；验收范围及诊断接口限制见下文 |
 | [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` 工具与 `open-record-replay` skill，用于录制并回放桌面操作 | GitHub Release `v0.3.3-dev.3` | macOS 与 Xcode Command Line Tools；使用精确的 fork 版 [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) tag `v0.1.1`，通过 profile patch 指定 |
 | [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token 用量、统计、计费计划识别和费用视图 | GitHub Release `v0.6.7-dev.4` | DSH session、credentials 和 Web UI peer 服务 |
-| [`dsh-taskboard`](https://github.com/LiuRJ99/dsh-taskboard-cloader) | Host 权威任务、任务工具、工作区认领、调度和看板 UI | GitHub Release `v0.7.13` | Better Sidebar 为可选集成（peer 只写最低要求 `>=0.21.1`）；向 Lazy Gate 发布能力元数据。`0.7.13` 校验任务列表过滤参数，并禁止移动/删除其他会话持有的任务 |
+| [`dsh-taskboard`](https://github.com/cloader/dsh-taskboard) | Host 权威任务、任务工具、工作区认领、任务依赖、调度和看板 UI | registry 精确版本 `0.10.2` | 上游 npm 包（替代已归档 fork `LiuRJ99/dsh-taskboard-cloader`）；要求 DSH `>=0.2.2-rc.3` 与 Node `>=24.9.0`，使用 DSH 官方面板（`slots`） |
 
 ### 旧兼容与已归档插件
 
@@ -202,6 +200,7 @@ pnpm 11 构建授权在 pnpm-workspace.yaml 的 allowBuilds，逐包审查后授
 ```bash
 # 精确 registry 版本。
 dsh plugin --profile <candidate-profile> add dsh-better-sidebar@0.33.0
+dsh plugin --profile <candidate-profile> add dsh-taskboard@0.10.2
 # 可选：需要手机访问时安装，Desktop 和 Web profile 均支持。
 dsh plugin --profile <candidate-profile> add dsh-mobile@0.7.1
 # 可选：使用 Host 已配置模型的常驻 Bot 团队。
@@ -216,8 +215,6 @@ dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-record-replay#v0.3.3-dev.3"
 dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-spend#v0.6.7-dev.4"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-taskboard-cloader#v0.7.13"
 
 # 迁移前检查组合后的 candidate。
 dsh --profile <candidate-profile> --dump-config
@@ -392,7 +389,7 @@ npm view <registry-package>@<精确版本> version dist.integrity
 | Record/Replay | `v0.3.3-dev.3` | `f1e2dc1f8f4fc29e20edce6036740688494ee553` |
 | Sandbox shim | `sandbox-schema-shim-v0.1.1` | `ba4088c1a7b77b1c73fd5d5438f46800720d6bcd` |
 | Spend | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
-| Taskboard | `v0.7.13` | `0c939a30420a2e17dcf20925dc838f2ee823cd7d` |
+| Taskboard fork（已归档） | `v0.7.13` | `0c939a30420a2e17dcf20925dc838f2ee823cd7d` |
 | Lazy Gate（已归档） | `v0.1.10` | `4f1bb51fa9a48c578a8839a00e3b6170c66b962a` |
 | 录制器 helper | `v0.1.1` | `91188499023cbce9f56c11b58f71bc7e8298a33d` |
 
@@ -440,7 +437,7 @@ gh run list --repo <fork-owner/repo> --workflow sync-upstream.yml --limit 3
 | `dsh-spend` | `nonewind/dsh-spend` | fork 保留明确的 DSH 兼容范围与 UI 集成修复；上游版本从公开来源现场查询 |
 | `dsh-computer-use`（已归档） | `geohotstan/dsh-computer-use` | **已封版归档于 `v0.1.6-dev.4`**：上游同步已停用，由官方 DSH Computer Use（`@deepseek-ai/dsh-cua-bundle` / DS Bot 电脑操作）替代 |
 | `dsh-record-replay` | `humblebanana/dsh-record-replay` | fork 保留目标 Host 类型与门禁适配，并依赖 [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) 的精确 `v0.1.1` tag 提供录制 CLI |
-| `dsh-taskboard` | `cloader/dsh-taskboard` | 保留周期任务会话复用、Sidebar、图片附件、数据目录迁移、多仓库、权限、持久化 FIFO 与调度增强。已评估 PR #7 和上游至 `bf9f35eee24893ac9f4ac10e6783780e0aec9387`；本次兼容性发布暂缓 ZenTao/TAPD 与无关 UI 扩展，保留所选会话失效时明确报错的语义，评估 PR 继续保持打开 |
+| `dsh-taskboard-cloader`（已归档） | `cloader/dsh-taskboard` | **已封版归档于 `v0.7.13`**：上游同步已停用，目录改为直接跟随上游 npm 包 `dsh-taskboard`（`0.10.2`） |
 | `dsh-browser` | `Lum1104/dsh-browser` | 历史 fork tag `v0.1.11` 保留本 fork 安装器和 Host 修复，并加入富文本输入、桥重启会话恢复、依赖安全修复、可见对话框优先排序、「不读页面上没渲染的内容」的正文提取修复，以及可按任务开启的非语义控件发现 |
 | `dsh-image-gen`（已归档） | `shanliuling/dsh-image-gen` | **已封版归档于 `v0.5.15`**：上游同步已停用，fork 不再维护 |
 | `open-record-replay`（辅助 CLI） | `humblebanana/open-record-replay` | fork 固定录制 CLI 的外部 cwd 行为、native 构建目标；它不是独立 DSH 插件 |
