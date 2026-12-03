@@ -147,13 +147,11 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 
 | Plugin | Capability | Install from | Prerequisites |
 | --- | --- | --- | --- |
-| [`@LiuRJ99/dsh-cpa-plugin`](https://github.com/LiuRJ99/dsh-cpa-plugin) | CLIProxyAPI model provider, Codex Responses GPT routing, account/quota UI (including Kimi Code), speed modes, image-generation service | GitHub Release `v0.4.12` | DSH peer services; CPA endpoint and credentials configured by the user |
 | [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | Browser bridge tools and Chrome/Firefox extension integration | GitHub Release `v0.1.17-dev.1`: bridge tarball + Chrome extension zip; bridge `0.0.17-dev.1` | Matching bridge and Chrome extension assets; rebuild both only for source installation; Firefox needs a separate build and token setup |
 | [`ds-bot` (DS Bot)](https://github.com/Fei2411/DS-Bot) | Persistent bot teams, Main Bots, bot-to-bot messages, group chats and memory | Exact registry version `0.4.5` | Host LLM, tools and Web services plus a configured model. Upstream npm package: install or update to the current registry version directly; no separate qualification round. Host peers are `*`. The bundle also selects the profile-wide `auto` search provider; see the DS Bot notes below |
-| [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web sidebar, explorer, editor, terminal, Git and browser surfaces; `ctx.betterSidebar` service | Exact registry version `0.33.0` | Optional UI service for Taskboard and ImageGen; `0.33.0` requires DSH `0.2.2-rc.3` or newer on the same line (`^0.2.2-rc.3` peers), so an older Host should stay on `0.32.1` (`^0.2.2-rc.2`; `0.32.0` adds the start-page takeover, Markdown previews and a side-chat overhaul), `0.32.0`/`0.30.1` (`^0.2.2-rc.1`) or `0.28.2` (`^0.2.1-rc.1`); Taskboard and ImageGen declare minimum-only optional peers (`>=0.21.1`), so newer Sidebar releases are accepted without the optional-peer warning — see the consumer compatibility notes below |
+| [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web sidebar, explorer, editor, terminal, Git and browser surfaces; `ctx.betterSidebar` service | Exact registry version `0.33.0` | Optional UI service for Taskboard; `0.33.0` requires DSH `0.2.2-rc.3` or newer on the same line (`^0.2.2-rc.3` peers), so an older Host should stay on `0.32.1` (`^0.2.2-rc.2`; `0.32.0` adds the start-page takeover, Markdown previews and a side-chat overhaul), `0.32.0`/`0.30.1` (`^0.2.2-rc.1`) or `0.28.2` (`^0.2.1-rc.1`); Taskboard declares a minimum-only optional peer (`>=0.21.1`), so newer Sidebar releases are accepted without the optional-peer warning — see the consumer compatibility notes below |
 | [`dsh-decision-engine`](https://github.com/LiuRJ99/dsh-decision-engine) | Model-agnostic low-latency decision layer for DSH: pluggable Decision Engine and Providers, finite-candidate decision protocol, and Browser / Computer / Custom environment adapters | GitHub Release `v0.4.21` | DSH peer services; optional pinned SDK `@receptron/laya@0.1.1` for local inference; requires corresponding host tools/plugins if browser/computer adapters are enabled |
 | [`dsh-github-mcp`](https://github.com/GitRuozhi/dsh-github-mcp) | Official GitHub MCP server bridge (`mcp__github__*`) plus a REST file reader | Exact Git commit `5be9077d46bfed66b76843bbcc7bdc459990b3af` (upstream publishes no tags) | `GITHUB_TOKEN` in the DSH process environment; DSH commonly loads it from `$DSH_HOME/.env` |
-| [`dsh-image-gen`](https://github.com/LiuRJ99/dsh-image-gen) | CPA-backed image generation, model catalog, image editing, Gallery and workspace save | GitHub Release `v0.5.15` tarball asset; SHA-256 `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` | Install CPA first; ImageGen declares minimum-only peers: CPA `>=0.4.0` and optional Better Sidebar `>=0.21.1`. The repository gitignores `lib/`, so a Git install ships no entry point. `0.5.15` applies the Host request-admission decision to every mounted route |
 | [`dsh-mobile`](https://github.com/saya-ch/dsh-mobile) | Access to DSH sessions from a mobile device | Exact registry version `0.7.1` | Node `^22.19 || >=24`; optional React peer `^18.2.0`. LAN and remote access have separate controls; paired devices are fully trusted and remote is off by default. Preserve the private CA and paired-device store. Android App and plugin versions are independent from plugin `0.6.2` onward. Upstream `0.8.x`/`0.9.x` raise its React peer to `^19.3` and is not pinned here. See the Mobile qualification and diagnostics limit below |
 | [`dsh-record-replay`](https://github.com/LiuRJ99/dsh-record-replay) | `orr_*` tools and the `open-record-replay` skill for recording a demonstrated desktop workflow | GitHub Release `v0.3.3-dev.3` | macOS and Xcode Command Line Tools; exact fork [`open-record-replay`](https://github.com/LiuRJ99/open-record-replay) tag `v0.1.1`, wired through a profile patch |
 | [`dsh-spend`](https://github.com/LiuRJ99/dsh-spend) | Token usage, statistics, billing-plan detection and spend views | GitHub Release `v0.6.7-dev.4` | DSH session, credentials and Web UI peer services |
@@ -167,6 +165,8 @@ the installation example below.
 
 | Plugin | Capability | Install from | Status / notes |
 | --- | --- | --- | --- |
+| [`@LiuRJ99/dsh-cpa-plugin`](https://github.com/LiuRJ99/dsh-cpa-plugin) | CLIProxyAPI model provider, Codex Responses GPT routing, account/quota UI, speed modes, image-generation service | Archived GitHub Release `v0.4.12` | **Archived / frozen**: unmaintained; upstream sync is disabled and the fork no longer tracks upstream releases |
+| [`dsh-image-gen`](https://github.com/LiuRJ99/dsh-image-gen) | CPA-backed image generation, model catalog, image editing, Gallery and workspace save | Archived GitHub Release `v0.5.15` tarball asset; SHA-256 `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` | **Archived / frozen**: unmaintained (depends on archived CPA `>=0.4.0`); upstream sync is disabled and the fork no longer tracks upstream releases |
 | [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS app state, accessibility tree, screenshots, mouse/keyboard input, MCP server | Archived GitHub Release `v0.1.6-dev.4` | **Archived / frozen**: replaced by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` or DS Bot Computer Use). Upstream sync is disabled and the fork no longer tracks upstream releases |
 | [`dsh-sandbox-schema-shim`](https://github.com/xiaohj233/dsh-compat-shims) | Removes redundant sandbox fields from model-facing tool schemas | Git tag `sandbox-schema-shim-v0.1.1`, package path `/packages/sandbox-schema-shim` | Requires the older prompt-assembly tool-schema API. **Incompatible with official DSH `0.2.1-rc.4`**; remove or disable it on that Host |
 
@@ -234,9 +234,6 @@ plugin in this catalog. Use the candidate dependency configuration above.
 These commands use only public, exact sources:
 
 ```bash
-# Providers first (protected release tag).
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-cpa-plugin#v0.4.12"
 # Exact registry versions.
 dsh plugin --profile <candidate-profile> add dsh-better-sidebar@0.33.0
 # Optional: phone access works with both Desktop and Web profiles.
@@ -447,12 +444,12 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 
 | Source | Target | Commit |
 | --- | --- | --- |
-| CPA | `v0.4.12` | `571e5f5631f6307728d04285a35db66d4c8fea83` |
+| CPA (archived) | `v0.4.12` | `571e5f5631f6307728d04285a35db66d4c8fea83` |
 | Browser | `v0.1.17-dev.1` | `372e59ef1a000409690a00cb06f740050b504975` |
 | Computer Use (archived) | `v0.1.6-dev.4` | `f349b40aebe221b019aed4a39bb8613f6ef1373b` |
 | Decision Engine | `v0.4.21` | `810f1c43a2de4c98377967bf2cc04bd33d0a9b46` |
 | GitHub MCP | Exact commit | `5be9077d46bfed66b76843bbcc7bdc459990b3af` |
-| ImageGen | `v0.5.15` | `bbb7420c13982a57550bf892150b456001ca7bec` |
+| ImageGen (archived) | `v0.5.15` | `bbb7420c13982a57550bf892150b456001ca7bec` |
 | Record/Replay | `v0.3.3-dev.3` | `f1e2dc1f8f4fc29e20edce6036740688494ee553` |
 | Sandbox shim | `sandbox-schema-shim-v0.1.1` | `ba4088c1a7b77b1c73fd5d5438f46800720d6bcd` |
 | Spend | `v0.6.7-dev.4` | `c15b0565848493c1b02a2e7cbfe6151de4e6cc5d` |
@@ -504,13 +501,13 @@ Assess each upstream release against the host you actually run before adopting i
 
 | Fork | Upstream | Notes |
 | --- | --- | --- |
-| `dsh-cpa-plugin` | `router-for-me/dsh-cliproxyapi-provider` | Query the fork sync PR first; check provider contracts and official dependency resolution |
+| `dsh-cpa-plugin` (archived) | `router-for-me/dsh-cliproxyapi-provider` | **Archived / frozen at `v0.4.12`**: upstream sync disabled; fork is no longer maintained |
 | `dsh-spend` | `nonewind/dsh-spend` | The fork preserves explicit DSH compatibility and UI fixes; query upstream versions from their public sources |
 | `dsh-computer-use` (archived) | `geohotstan/dsh-computer-use` | **Archived / frozen at `v0.1.6-dev.4`**: upstream sync disabled; superseded by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` / DS Bot Computer Use) |
 | `dsh-record-replay` | `humblebanana/dsh-record-replay` | The fork preserves target Host types and gate integration, and depends on the exact `v0.1.1` tag of [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) for the recorder CLI |
 | `dsh-taskboard` | `cloader/dsh-taskboard` | Preserve recurring session reuse, Sidebar integration, attachments, data-directory migration, multi-repo permissions, durable FIFO and scheduling enhancements. Reviewed PR #7 and upstream through `bf9f35eee24893ac9f4ac10e6783780e0aec9387`; this compatibility release defers ZenTao/TAPD and unrelated UI expansion, and preserves explicit errors when a selected session is unavailable. The evaluation PR remains open |
 | `dsh-browser` | `Lum1104/dsh-browser` | Historical fork tag `v0.1.11` includes the fork installer and Host fixes plus rich-text input, bridge-restart resume, dependency-security fixes, prioritized controls for visible dialogs, and opt-in scoped discovery of non-semantic controls |
-| `dsh-image-gen` | `shanliuling/dsh-image-gen` | Preserve CPA and Sidebar integration. Reviewed PR #7 and upstream through `b128d0d38416360f6835c07331bc5b78ddcd242a`; this compatibility release defers Google subscription/studio, non-CPA transports and unrelated output/watermark features. The evaluation PR remains open |
+| `dsh-image-gen` (archived) | `shanliuling/dsh-image-gen` | **Archived / frozen at `v0.5.15`**: upstream sync disabled; fork is no longer maintained |
 | `open-record-replay` (helper CLI) | `humblebanana/open-record-replay` | The fork fixes foreign-cwd CLI behavior and native build targets; it is not a separate DSH plugin |
 
 Query open `sync/upstream-main` PRs first. Review their full bodies, commits, files and decision comments before local fetch/diff or trial merges.
@@ -534,14 +531,7 @@ These need more than a `dsh plugin add`.
   The bridge declares DSH compatibility `>=0.2.0-rc.2`.
   `scripts/install.sh` modifies the `web` profile by default; use the explicit build/pack path for candidate validation.
   Its remote convenience fallback downloads unpinned `main`. Firefox needs a separate `pnpm --filter dsh-browser-extension run build:firefox` build and token setup and was not tested in this round.
-- **ImageGen** — to reproduce its build, build CPA from its exact `v0.4.12` tag first, then ImageGen from
-  its exact `v0.5.15` tag, and use the published `v0.5.15` release tarball. Its
-  asset SHA-256 is
-  `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4`.
-  Download it to a stable local path before `dsh plugin add`; GitHub serves
-  Release downloads through temporary signed redirect URLs, and those must not end
-  up in a long-lived lockfile. Do not copy the source checkout into a profile or
-  hand-edit the tarball.
+- **ImageGen (archived)** — historical reference only; `v0.5.15` (and its archived CPA `v0.4.12` provider) are frozen and unmaintained. Its published tarball SHA-256 is `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4`.
 - **Computer Use (archived)** — historical reference only; `v0.1.6-dev.4` is frozen and superseded by official DSH Computer Use. If installing the archived tag on an older setup, rebuild the native daemon with the package's setup CLI and grant Accessibility / Screen Recording separately.
 - **Record/Replay** — install `0.3.3-dev.3` from its protected release tag above, then point the profile
   patch's `repoRoot` or `cliPath` at the exact `v0.1.1` tag of the
