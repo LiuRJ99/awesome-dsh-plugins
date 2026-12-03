@@ -123,7 +123,6 @@ Git 交付条目使用 tag/commit，ImageGen 使用经过校验的 release tarba
 | --- | --- | --- | --- |
 | [`@LiuRJ99/dsh-cpa-plugin`](https://github.com/LiuRJ99/dsh-cpa-plugin) | CLIProxyAPI 模型供应商、GPT/Codex Responses 路由、账号/配额界面（含 Kimi Code）、速度模式、图片生成服务 | GitHub Release `v0.4.12` | DSH peer 服务；用户自行配置 CPA 地址和凭据 |
 | [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | 浏览器 bridge 工具与 Chrome/Firefox 扩展集成 | GitHub Release `v0.1.17-dev.1` bridge tarball + Chrome extension zip；bridge `0.0.17-dev.1` | 匹配的 bridge 与 Chrome 扩展物料；仅源码安装时需要同时构建；Firefox 需要单独构建与 token 配置 |
-| [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS 应用状态、Accessibility Tree、截图、鼠标键盘输入、MCP 服务 | GitHub Release `v0.1.6-dev.4` | macOS、Xcode Command Line Tools、重建 native daemon、Accessibility 与 Screen Recording 授权 |
 | [`ds-bot`（DS Bot）](https://github.com/Fei2411/DS-Bot) | 常驻 Bot 团队、主 Bot、Bot 间消息、群聊与记忆 | registry 精确版本 `0.4.3` | Host 的 LLM、tools、Web 服务及已配置模型。上游 npm 包：直接安装或更新到 registry 当前版本，无需单独验收轮次；Host peer 为 `*`。bundle 还会把整个 profile 的搜索提供者设为 `auto`，见下文 DS Bot 说明 |
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web 侧栏、资源管理器、编辑器、终端、Git、浏览器界面；`ctx.betterSidebar` 服务 | registry 精确版本 `0.33.0` | Taskboard 和 ImageGen 的可选 UI 服务；`0.33.0` 要求 DSH `0.2.2-rc.3` 或同线更新版本（`^0.2.2-rc.3` peer），更旧的 Host 请留在 `0.32.1`（`^0.2.2-rc.2`；`0.32.0` 起加入开始页接管、Markdown 预览与侧边对话大修）、`0.32.0`/`0.30.1`（`^0.2.2-rc.1`）或 `0.28.2`（`^0.2.1-rc.1`）；Taskboard 与 ImageGen 声明只写最低要求的可选 peer（`>=0.21.1`），更新的 Sidebar 版本会被接受，不再出现可选 peer 警告，见兼容性说明 |
 | [`dsh-decision-engine`](https://github.com/LiuRJ99/dsh-decision-engine) | 面向 DSH 的模型中立低延迟决策层：提供可插拔决策引擎与 Provider、有限候选集决策协议，以及 Browser / Computer / Custom 环境适配器 | GitHub Release `v0.4.21` | DSH peer 服务；可选固定 SDK `@receptron/laya@0.1.1` 提供本地推理；若启用 browser/computer 适配器需相应宿主工具/插件支持 |
@@ -135,12 +134,13 @@ Git 交付条目使用 tag/commit，ImageGen 使用经过校验的 release tarba
 | [`dsh-taskboard`](https://github.com/LiuRJ99/dsh-taskboard-cloader) | Host 权威任务、任务工具、工作区认领、调度和看板 UI | GitHub Release `v0.7.13` | Better Sidebar 为可选集成（peer 只写最低要求 `>=0.21.1`）；向 Lazy Gate 发布能力元数据。`0.7.13` 校验任务列表过滤参数，并禁止移动/删除其他会话持有的任务 |
 | [`dsh-tool-lazy-gate`](https://github.com/LiuRJ99/dsh-tool-lazy-gate) | 默认门控 browser 与 computer-use，并可按配置门控 Taskboard/录制器工具族 | GitHub Release `v0.1.10` | browser/computer 是内置默认；Taskboard 与 Record/Replay 需要 capability 配置和 adapted skill 元数据；包含 Web connection workaround |
 
-### 旧兼容插件
+### 旧兼容与已归档插件
 
-该插件作为旧 Host 集成的来源参考保留，已从下方安装示例中排除。
+这些插件作为历史来源参考保留，已从下方安装示例中排除。
 
-| 插件 | 能力 | 安装来源 | 前置条件 |
+| 插件 | 能力 | 安装来源 | 状态 / 说明 |
 | --- | --- | --- | --- |
+| [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS 应用状态、Accessibility Tree、截图、鼠标键盘输入、MCP 服务 | 已归档 GitHub Release `v0.1.6-dev.4` | **已封版归档**：已由官方 DSH Computer Use（`@deepseek-ai/dsh-cua-bundle` 或 DS Bot 电脑操作）替代；上游同步已停用，fork 不再跟随上游迭代 |
 | [`dsh-sandbox-schema-shim`](https://github.com/xiaohj233/dsh-compat-shims) | 清理模型侧工具 schema 中多余的沙箱字段 | Git tag `sandbox-schema-shim-v0.1.1`，package path `/packages/sandbox-schema-shim` | 依赖旧的 prompt 装配工具 schema API。**与官方 DSH `0.2.1-rc.4` 不兼容**；在该 Host 上须移除或禁用 |
 
 在官方 DSH `0.2.1-rc.4` 上，工具声明在 `system-prompt/assemble` waterfall 之后才挂载。
@@ -197,7 +197,7 @@ pnpm 11 构建授权在 pnpm-workspace.yaml 的 allowBuilds，逐包审查后授
 ## 固定安装示例
 
 第一轮请使用新建的 `<candidate-profile>`。目标 profile 必须已经提供 DSH 官方 Web Host bundle；
-它不是本目录中的社区插件。使用上文候选依赖配置。Computer Use 仅在 macOS 原生服务准备好后启用；其他平台跳过该行。下面只使用公开且精确的来源：
+它不是本目录中的社区插件。使用上文候选依赖配置。下面只使用公开且精确的来源：
 
 ```bash
 # 先安装 provider（受保护 release tag）。
@@ -213,8 +213,6 @@ dsh plugin --profile <candidate-profile> add ds-bot@0.4.3
 # 固定来源；已发布 fork 使用精确 release tag。
 dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-decision-engine#v0.4.21"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-computer-use#v0.1.6-dev.4"
 dsh plugin --profile <candidate-profile> add \
   "github:GitRuozhi/dsh-github-mcp#5be9077d46bfed66b76843bbcc7bdc459990b3af"
 dsh plugin --profile <candidate-profile> add \
@@ -392,7 +390,7 @@ npm view <registry-package>@<精确版本> version dist.integrity
 | --- | --- | --- |
 | CPA | `v0.4.12` | `571e5f5631f6307728d04285a35db66d4c8fea83` |
 | Browser | `v0.1.17-dev.1` | `372e59ef1a000409690a00cb06f740050b504975` |
-| Computer Use | `v0.1.6-dev.4` | `f349b40aebe221b019aed4a39bb8613f6ef1373b` |
+| Computer Use（已归档） | `v0.1.6-dev.4` | `f349b40aebe221b019aed4a39bb8613f6ef1373b` |
 | Decision Engine | `v0.4.21` | `810f1c43a2de4c98377967bf2cc04bd33d0a9b46` |
 | GitHub MCP | 精确 commit | `5be9077d46bfed66b76843bbcc7bdc459990b3af` |
 | ImageGen | `v0.5.15` | `bbb7420c13982a57550bf892150b456001ca7bec` |
@@ -445,7 +443,7 @@ gh run list --repo <fork-owner/repo> --workflow sync-upstream.yml --limit 3
 | --- | --- | --- |
 | `dsh-cpa-plugin` | `router-for-me/dsh-cliproxyapi-provider` | 先查询 fork 的同步 PR，再核对 provider 契约和官方依赖解析 |
 | `dsh-spend` | `nonewind/dsh-spend` | fork 保留明确的 DSH 兼容范围与 UI 集成修复；上游版本从公开来源现场查询 |
-| `dsh-computer-use` | `geohotstan/dsh-computer-use` | fork 保留 Host peer、原生组件和安全修复；升级 JS 插件还需核对 helper 与权限 |
+| `dsh-computer-use`（已归档） | `geohotstan/dsh-computer-use` | **已封版归档于 `v0.1.6-dev.4`**：上游同步已停用，由官方 DSH Computer Use（`@deepseek-ai/dsh-cua-bundle` / DS Bot 电脑操作）替代 |
 | `dsh-record-replay` | `humblebanana/dsh-record-replay` | fork 保留目标 Host 类型与门禁适配，并依赖 [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) 的精确 `v0.1.1` tag 提供录制 CLI |
 | `dsh-taskboard` | `cloader/dsh-taskboard` | 保留周期任务会话复用、Sidebar、图片附件、数据目录迁移、多仓库、权限、持久化 FIFO 与调度增强。已评估 PR #7 和上游至 `bf9f35eee24893ac9f4ac10e6783780e0aec9387`；本次兼容性发布暂缓 ZenTao/TAPD 与无关 UI 扩展，保留所选会话失效时明确报错的语义，评估 PR 继续保持打开 |
 | `dsh-browser` | `Lum1104/dsh-browser` | 历史 fork tag `v0.1.11` 保留本 fork 安装器和 Host 修复，并加入富文本输入、桥重启会话恢复、依赖安全修复、可见对话框优先排序、「不读页面上没渲染的内容」的正文提取修复，以及可按任务开启的非语义控件发现 |
@@ -478,8 +476,7 @@ gh run list --repo <fork-owner/repo> --workflow sync-upstream.yml --limit 3
   `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4`。
   先下载到本机稳定路径再执行 `dsh plugin add`；GitHub 的 Release 下载会重定向到临时签名 URL，
   不能让它进入长期 lockfile。不要把源码 checkout 复制进 profile，也不要手工修改 tarball。
-- **Computer Use** —— 安装上表精确 release tag 的 `0.1.6-dev.4` 后，用包自带 setup CLI 重建 native daemon，
-  并单独授予 Accessibility / Screen Recording 权限。
+- **Computer Use（已归档）** —— 仅作历史参考；`v0.1.6-dev.4` 已封版并由官方 DSH Computer Use 替代。若在旧环境中安装该归档 tag，需用包自带 setup CLI 重建 native daemon 并单独授予 Accessibility / Screen Recording 权限。
 - **Record/Replay** —— 安装上表受保护 release tag 的 `0.3.3-dev.3`，然后把 profile patch 的 `repoRoot` 或
   `cliPath` 指向 [fork 版录制器](https://github.com/LiuRJ99/open-record-replay) 的精确 `v0.1.1` tag。
   随后安装依赖并构建 native 组件：

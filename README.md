@@ -149,7 +149,6 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 | --- | --- | --- | --- |
 | [`@LiuRJ99/dsh-cpa-plugin`](https://github.com/LiuRJ99/dsh-cpa-plugin) | CLIProxyAPI model provider, Codex Responses GPT routing, account/quota UI (including Kimi Code), speed modes, image-generation service | GitHub Release `v0.4.12` | DSH peer services; CPA endpoint and credentials configured by the user |
 | [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | Browser bridge tools and Chrome/Firefox extension integration | GitHub Release `v0.1.17-dev.1`: bridge tarball + Chrome extension zip; bridge `0.0.17-dev.1` | Matching bridge and Chrome extension assets; rebuild both only for source installation; Firefox needs a separate build and token setup |
-| [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS app state, accessibility tree, screenshots, mouse/keyboard input, MCP server | GitHub Release `v0.1.6-dev.4` | macOS, Xcode Command Line Tools, a rebuilt native daemon, Accessibility and Screen Recording grants |
 | [`ds-bot` (DS Bot)](https://github.com/Fei2411/DS-Bot) | Persistent bot teams, Main Bots, bot-to-bot messages, group chats and memory | Exact registry version `0.4.3` | Host LLM, tools and Web services plus a configured model. Upstream npm package: install or update to the current registry version directly; no separate qualification round. Host peers are `*`. The bundle also selects the profile-wide `auto` search provider; see the DS Bot notes below |
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web sidebar, explorer, editor, terminal, Git and browser surfaces; `ctx.betterSidebar` service | Exact registry version `0.33.0` | Optional UI service for Taskboard and ImageGen; `0.33.0` requires DSH `0.2.2-rc.3` or newer on the same line (`^0.2.2-rc.3` peers), so an older Host should stay on `0.32.1` (`^0.2.2-rc.2`; `0.32.0` adds the start-page takeover, Markdown previews and a side-chat overhaul), `0.32.0`/`0.30.1` (`^0.2.2-rc.1`) or `0.28.2` (`^0.2.1-rc.1`); Taskboard and ImageGen declare minimum-only optional peers (`>=0.21.1`), so newer Sidebar releases are accepted without the optional-peer warning — see the consumer compatibility notes below |
 | [`dsh-decision-engine`](https://github.com/LiuRJ99/dsh-decision-engine) | Model-agnostic low-latency decision layer for DSH: pluggable Decision Engine and Providers, finite-candidate decision protocol, and Browser / Computer / Custom environment adapters | GitHub Release `v0.4.21` | DSH peer services; optional pinned SDK `@receptron/laya@0.1.1` for local inference; requires corresponding host tools/plugins if browser/computer adapters are enabled |
@@ -161,13 +160,14 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 | [`dsh-taskboard`](https://github.com/LiuRJ99/dsh-taskboard-cloader) | Host-authoritative tasks, task tools, workspace claims, scheduling and kanban UI | GitHub Release `v0.7.13` | Optional Better Sidebar integration (minimum-only peer `>=0.21.1`); publishes capability metadata to Lazy Gate. `0.7.13` validates task-list filters and refuses moving or deleting a task held by another session |
 | [`dsh-tool-lazy-gate`](https://github.com/LiuRJ99/dsh-tool-lazy-gate) | Session-scoped gating for browser and computer-use by default, plus configured Taskboard/recorder families | GitHub Release `v0.1.10` | Browser/computer are built-in defaults; Taskboard and Record/Replay require capability config plus the adapted skill metadata; includes the Web connection workaround |
 
-### Legacy compatibility plugin
+### Legacy and archived plugins
 
-This plugin is retained as a source reference for older Host integrations and is
-excluded from the installation example below.
+These plugins are retained as historical source references and are excluded from
+the installation example below.
 
-| Plugin | Capability | Install from | Prerequisites |
+| Plugin | Capability | Install from | Status / notes |
 | --- | --- | --- | --- |
+| [`@zibokapi/dsh-codex-computer-use`](https://github.com/LiuRJ99/dsh-computer-use) | macOS app state, accessibility tree, screenshots, mouse/keyboard input, MCP server | Archived GitHub Release `v0.1.6-dev.4` | **Archived / frozen**: replaced by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` or DS Bot Computer Use). Upstream sync is disabled and the fork no longer tracks upstream releases |
 | [`dsh-sandbox-schema-shim`](https://github.com/xiaohj233/dsh-compat-shims) | Removes redundant sandbox fields from model-facing tool schemas | Git tag `sandbox-schema-shim-v0.1.1`, package path `/packages/sandbox-schema-shim` | Requires the older prompt-assembly tool-schema API. **Incompatible with official DSH `0.2.1-rc.4`**; remove or disable it on that Host |
 
 On official DSH `0.2.1-rc.4`, tool declarations are attached after the
@@ -231,7 +231,6 @@ pnpm 11 build approvals belong under allowBuilds in pnpm-workspace.yaml; review 
 Use a newly created `<candidate-profile>` for the first pass. The target profile
 must already provide the official DSH Web Host bundle; it is not a community
 plugin in this catalog. Use the candidate dependency configuration above.
-Enable Computer Use only after its macOS native prerequisites are ready; skip that line elsewhere.
 These commands use only public, exact sources:
 
 ```bash
@@ -248,8 +247,6 @@ dsh plugin --profile <candidate-profile> add ds-bot@0.4.3
 # Fixed sources; published forks use exact release tags.
 dsh plugin --profile <candidate-profile> add \
   "github:LiuRJ99/dsh-decision-engine#v0.4.21"
-dsh plugin --profile <candidate-profile> add \
-  "github:LiuRJ99/dsh-computer-use#v0.1.6-dev.4"
 dsh plugin --profile <candidate-profile> add \
   "github:GitRuozhi/dsh-github-mcp#5be9077d46bfed66b76843bbcc7bdc459990b3af"
 dsh plugin --profile <candidate-profile> add \
@@ -452,7 +449,7 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 | --- | --- | --- |
 | CPA | `v0.4.12` | `571e5f5631f6307728d04285a35db66d4c8fea83` |
 | Browser | `v0.1.17-dev.1` | `372e59ef1a000409690a00cb06f740050b504975` |
-| Computer Use | `v0.1.6-dev.4` | `f349b40aebe221b019aed4a39bb8613f6ef1373b` |
+| Computer Use (archived) | `v0.1.6-dev.4` | `f349b40aebe221b019aed4a39bb8613f6ef1373b` |
 | Decision Engine | `v0.4.21` | `810f1c43a2de4c98377967bf2cc04bd33d0a9b46` |
 | GitHub MCP | Exact commit | `5be9077d46bfed66b76843bbcc7bdc459990b3af` |
 | ImageGen | `v0.5.15` | `bbb7420c13982a57550bf892150b456001ca7bec` |
@@ -509,7 +506,7 @@ Assess each upstream release against the host you actually run before adopting i
 | --- | --- | --- |
 | `dsh-cpa-plugin` | `router-for-me/dsh-cliproxyapi-provider` | Query the fork sync PR first; check provider contracts and official dependency resolution |
 | `dsh-spend` | `nonewind/dsh-spend` | The fork preserves explicit DSH compatibility and UI fixes; query upstream versions from their public sources |
-| `dsh-computer-use` | `geohotstan/dsh-computer-use` | The fork preserves Host peers, native integration and security fixes; JS upgrades also require helper and permission checks |
+| `dsh-computer-use` (archived) | `geohotstan/dsh-computer-use` | **Archived / frozen at `v0.1.6-dev.4`**: upstream sync disabled; superseded by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` / DS Bot Computer Use) |
 | `dsh-record-replay` | `humblebanana/dsh-record-replay` | The fork preserves target Host types and gate integration, and depends on the exact `v0.1.1` tag of [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) for the recorder CLI |
 | `dsh-taskboard` | `cloader/dsh-taskboard` | Preserve recurring session reuse, Sidebar integration, attachments, data-directory migration, multi-repo permissions, durable FIFO and scheduling enhancements. Reviewed PR #7 and upstream through `bf9f35eee24893ac9f4ac10e6783780e0aec9387`; this compatibility release defers ZenTao/TAPD and unrelated UI expansion, and preserves explicit errors when a selected session is unavailable. The evaluation PR remains open |
 | `dsh-browser` | `Lum1104/dsh-browser` | Historical fork tag `v0.1.11` includes the fork installer and Host fixes plus rich-text input, bridge-restart resume, dependency-security fixes, prioritized controls for visible dialogs, and opt-in scoped discovery of non-semantic controls |
@@ -545,9 +542,7 @@ These need more than a `dsh plugin add`.
   Release downloads through temporary signed redirect URLs, and those must not end
   up in a long-lived lockfile. Do not copy the source checkout into a profile or
   hand-edit the tarball.
-- **Computer Use** — install `0.1.6-dev.4` from the exact release tag above, then rebuild the native
-  daemon with the package's setup CLI and grant Accessibility / Screen Recording
-  separately.
+- **Computer Use (archived)** — historical reference only; `v0.1.6-dev.4` is frozen and superseded by official DSH Computer Use. If installing the archived tag on an older setup, rebuild the native daemon with the package's setup CLI and grant Accessibility / Screen Recording separately.
 - **Record/Replay** — install `0.3.3-dev.3` from its protected release tag above, then point the profile
   patch's `repoRoot` or `cliPath` at the exact `v0.1.1` tag of the
   [forked recorder](https://github.com/LiuRJ99/open-record-replay). Build that
