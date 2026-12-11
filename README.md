@@ -145,7 +145,7 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 
 | Plugin | Capability | Install from | Prerequisites |
 | --- | --- | --- | --- |
-| [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | Browser bridge tools and Chrome/Firefox extension integration | GitHub Release `v0.1.18-dev.1`: bridge tarball + Chrome extension zip; bridge `0.0.17-dev.1` | Matching bridge and Chrome extension assets; rebuild both only for source installation; Firefox needs a separate build and token setup |
+| [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | Browser bridge tools and Chrome/Firefox extension integration | GitHub Release `v0.1.19-dev.1`: bridge tarball + Chrome/Firefox extension zips; bridge `0.0.19-dev.1` | Matching bridge and browser extension assets; rebuild both only for source installation; Firefox needs a separate token setup |
 | [`ds-bot` (DS Bot)](https://github.com/Fei2411/DS-Bot) | Persistent bot teams, Main Bots, bot-to-bot messages, group chats and memory | Exact registry version `0.4.9` | Host LLM, tools and Web services plus a configured model. Upstream npm package: install or update to the current registry version directly; no separate qualification round. Since `0.4.9` the `dsh-llm`, `dsh-tools` and `dsh-typert-protocol` peers are minimum-only `>=0.2.2-rc.5` (the rest stay `*`), so a Host older than `0.2.2-rc.5` should keep DS Bot `0.4.7`. The bundle also selects the profile-wide `auto` search provider; see the DS Bot notes below |
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web sidebar, explorer, editor, terminal, Git and browser surfaces; `ctx.betterSidebar` service | Exact registry version `0.33.0` | Optional UI service for Taskboard; `0.33.0` requires DSH `0.2.2-rc.3` or newer on the same line (`^0.2.2-rc.3` peers), so an older Host should stay on `0.32.1` (`^0.2.2-rc.2`; `0.32.0` adds the start-page takeover, Markdown previews and a side-chat overhaul), `0.32.0`/`0.30.1` (`^0.2.2-rc.1`) or `0.28.2` (`^0.2.1-rc.1`); Taskboard declares a minimum-only optional peer (`>=0.21.1`), so newer Sidebar releases are accepted without the optional-peer warning — see the consumer compatibility notes below |
 | [`dsh-decision-engine`](https://github.com/LiuRJ99/dsh-decision-engine) | Model-agnostic low-latency decision layer for DSH: pluggable Decision Engine and Providers, finite-candidate decision protocol, and Browser / Computer / Custom environment adapters | GitHub Release `v0.4.21` | DSH peer services; optional pinned SDK `@receptron/laya@0.1.1` for local inference; requires corresponding host tools/plugins if browser/computer adapters are enabled |
@@ -438,7 +438,7 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 | Source | Target | Commit |
 | --- | --- | --- |
 | CPA (archived) | `v0.4.12` | `571e5f5631f6307728d04285a35db66d4c8fea83` |
-| Browser | `v0.1.18-dev.1` | `cab202db7ce3006ae161a90193e8519cbda0025c` |
+| Browser | `v0.1.19-dev.1` | `56d20525a9ccfda03a1bb3c496959c9aaeabb372` |
 | Computer Use (archived) | `v0.1.6-dev.4` | `f349b40aebe221b019aed4a39bb8613f6ef1373b` |
 | Decision Engine | `v0.4.21` | `810f1c43a2de4c98377967bf2cc04bd33d0a9b46` |
 | GitHub MCP | Exact commit | `5be9077d46bfed66b76843bbcc7bdc459990b3af` |
@@ -452,8 +452,9 @@ Use these reviewed identities to check the catalog sources; they are not an inst
 
 | Release asset | SHA-256 |
 | --- | --- |
-| [Browser bridge tarball](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.18-dev.1/yuxianglin-dsh-bridge-browser-0.0.17-dev.1.tgz) | `eecf6c33d07da7d6b9e0ae15355479a6e120be1d77fe9af6a18689f999ce9931` |
-| [Chrome extension zip](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.18-dev.1/dsh-browser-extension-0.1.18-dev.1.zip) | `6a544e2a59297f0084c9a279d2e32e59bb38da37923ab4ff69967012c0ff4a64` |
+| [Browser bridge tarball](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.19-dev.1/yuxianglin-dsh-bridge-browser-0.0.19-dev.1.tgz) | `97bdc2349cbdd3d1a84071496e81cc3a551127d8a476f1dcf5a03a1b8c40a4e2` |
+| [Chrome extension zip](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.19-dev.1/dsh-browser-extension-0.1.19-dev.1.zip) | `192e66e12edcfb22702b1f32a537e7e63109e354431d42416e8882b7df6be0c1` |
+| [Firefox extension zip](https://github.com/LiuRJ99/dsh-browser/releases/download/v0.1.19-dev.1/dsh-browser-extension-0.1.19-firefox.zip) | `7fc4e939f1fc2fc06bb2837643338a5a3231846f7992760b5d514d7ef8b2f552` |
 | [ImageGen tarball](https://github.com/LiuRJ99/dsh-image-gen/releases/download/v0.5.15/dsh-image-gen-0.5.15.tgz) | `f75da78c5626ef4c914c61a36331f53083906661ab9a151aeb62d9164dadb3f4` |
 
 For forks, start with an open `sync/upstream-main` PR on the default branch. Read the complete
@@ -518,9 +519,9 @@ Rules:
 
 These need more than a `dsh plugin add`.
 
-- **Browser** — both bridge and browser extension must be ready. Check out exact commit `cab202db7ce3006ae161a90193e8519cbda0025c`,
+- **Browser** — both bridge and browser extension must be ready. Check out exact commit `56d20525a9ccfda03a1bb3c496959c9aaeabb372`,
   install with a frozen lockfile, build the workspace, pack the bridge and add it to a candidate profile; see [source builds](#adapted-plugin-source-builds).
-  Load `extensions/dsh-browser/dist/` in Chrome and verify manifest `0.1.18` with bridge `0.0.17-dev.1`.
+  Load `extensions/dsh-browser/dist/` in Chrome and verify manifest `0.1.19` with bridge `0.0.19-dev.1`.
   The bridge declares DSH compatibility `>=0.2.0-rc.2`.
   `scripts/install.sh` modifies the `web` profile by default; use the explicit build/pack path for candidate validation.
   Its remote convenience fallback downloads unpinned `main`. Firefox needs a separate `pnpm --filter dsh-browser-extension run build:firefox` build and token setup and was not tested in this round.
