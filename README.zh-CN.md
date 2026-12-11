@@ -120,12 +120,12 @@ dsh --profile <profile> --dump-config
 | 插件 | 能力 | 安装来源 | 前置条件 |
 | --- | --- | --- | --- |
 | [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | 浏览器 bridge 工具与 Chrome/Firefox 扩展集成 | GitHub Release `v0.1.17-dev.1` bridge tarball + Chrome extension zip；bridge `0.0.17-dev.1` | 匹配的 bridge 与 Chrome 扩展物料；仅源码安装时需要同时构建；Firefox 需要单独构建与 token 配置 |
-| [`ds-bot`（DS Bot）](https://github.com/Fei2411/DS-Bot) | 常驻 Bot 团队、主 Bot、Bot 间消息、群聊与记忆 | registry 精确版本 `0.4.7` | Host 的 LLM、tools、Web 服务及已配置模型。上游 npm 包：直接安装或更新到 registry 当前版本，无需单独验收轮次；Host peer 为 `*`。bundle 还会把整个 profile 的搜索提供者设为 `auto`，见下文 DS Bot 说明 |
+| [`ds-bot`（DS Bot）](https://github.com/Fei2411/DS-Bot) | 常驻 Bot 团队、主 Bot、Bot 间消息、群聊与记忆 | registry 精确版本 `0.4.9` | Host 的 LLM、tools、Web 服务及已配置模型。上游 npm 包：直接安装或更新到 registry 当前版本，无需单独验收轮次；自 `0.4.9` 起 `dsh-llm`、`dsh-tools`、`dsh-typert-protocol` 的 peer 改为只写最低要求 `>=0.2.2-rc.5`（其余仍为 `*`），低于该版本的 Host 请留在 DS Bot `0.4.7`。bundle 还会把整个 profile 的搜索提供者设为 `auto`，见下文 DS Bot 说明 |
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web 侧栏、资源管理器、编辑器、终端、Git、浏览器界面；`ctx.betterSidebar` 服务 | registry 精确版本 `0.33.0` | Taskboard 的可选 UI 服务；`0.33.0` 要求 DSH `0.2.2-rc.3` 或同线更新版本（`^0.2.2-rc.3` peer），更旧的 Host 请留在 `0.32.1`（`^0.2.2-rc.2`；`0.32.0` 起加入开始页接管、Markdown 预览与侧边对话大修）、`0.32.0`/`0.30.1`（`^0.2.2-rc.1`）或 `0.28.2`（`^0.2.1-rc.1`）；Taskboard 声明只写最低要求的可选 peer（`>=0.21.1`），更新的 Sidebar 版本会被接受，不再出现可选 peer 警告，见兼容性说明 |
 | [`dsh-decision-engine`](https://github.com/LiuRJ99/dsh-decision-engine) | 面向 DSH 的模型中立低延迟决策层：提供可插拔决策引擎与 Provider、有限候选集决策协议，以及 Browser / Computer / Custom 环境适配器 | GitHub Release `v0.4.21` | DSH peer 服务；可选固定 SDK `@receptron/laya@0.1.1` 提供本地推理；若启用 browser/computer 适配器需相应宿主工具/插件支持 |
 | [`dsh-github-mcp`](https://github.com/GitRuozhi/dsh-github-mcp) | GitHub 官方 MCP server 桥接（`mcp__github__*`）与 REST 文件读取 | 精确 Git commit `5be9077d46bfed66b76843bbcc7bdc459990b3af`（上游未发布 tag） | DSH 进程环境中的 `GITHUB_TOKEN`；DSH 通常从 `$DSH_HOME/.env` 加载 |
 | [`dsh-mobile`](https://github.com/saya-ch/dsh-mobile) | 从移动设备访问 DSH 会话 | registry 精确版本 `0.7.1` | Node `^22.19 || >=24`；可选 React peer `^18.2.0`。局域网与远程访问分别控制，配对设备完全受信，远程默认关闭；升级时保留私有 CA 和已配对设备存储。自插件 `0.6.2` 起，Android App 与插件独立编号。上游 `0.8.x`/`0.9.x` 的 React peer 升到 `^19.3`，未在此固定；验收范围及诊断接口限制见下文 |
-| [`dsh-taskboard`](https://github.com/cloader/dsh-taskboard) | Host 权威任务、任务工具、工作区认领、任务依赖、调度和看板 UI | registry 精确版本 `0.10.3` | 上游 npm 包（替代已归档 fork `LiuRJ99/dsh-taskboard-cloader`）；要求 DSH `>=0.2.2-rc.3` 与 Node `>=24.9.0`，使用 DSH 官方面板（`slots`） |
+| [`dsh-taskboard`](https://github.com/cloader/dsh-taskboard) | Host 权威任务、任务工具、工作区认领、任务依赖、调度和看板 UI | registry 精确版本 `0.10.4` | 上游 npm 包（替代已归档 fork `LiuRJ99/dsh-taskboard-cloader`）；要求 DSH `>=0.2.2-rc.3` 与 Node `>=24.9.0`，使用 DSH 官方面板（`slots`） |
 
 ### 旧兼容与已归档插件
 
@@ -166,8 +166,9 @@ bundle 会挂载 Bot 团队和 `ds-bot/web-search`，并把整个 profile 的
 
 Bot 使用 Host 中配置的模型。团队数据、记忆和 secrets 位于 `$DSH_HOME/bot`，聊天会话
 位于 `$DSH_HOME/sessions`，升级时应同时备份。DS Bot 是上游 registry 包：直接安装或
-更新到 registry 当前版本即可，新版本不需要单独的目录验收轮次。Host peer 使用通配符
-不等于已经验证过所有 Host 版本。
+更新到 registry 当前版本即可，新版本不需要单独的目录验收轮次。自 `0.4.9` 起
+`dsh-llm`、`dsh-tools`、`dsh-typert-protocol` 的 peer 只写最低要求（`>=0.2.2-rc.5`），
+更旧的 Host 应留在 `0.4.7`；其余 Host peer 仍为 `*`，通配符不等于已经验证过所有 Host 版本。
 
 ### 兼容性说明
 
@@ -200,11 +201,11 @@ pnpm 11 构建授权在 pnpm-workspace.yaml 的 allowBuilds，逐包审查后授
 ```bash
 # 精确 registry 版本。
 dsh plugin --profile <candidate-profile> add dsh-better-sidebar@0.33.0
-dsh plugin --profile <candidate-profile> add dsh-taskboard@0.10.3
+dsh plugin --profile <candidate-profile> add dsh-taskboard@0.10.4
 # 可选：需要手机访问时安装，Desktop 和 Web profile 均支持。
 dsh plugin --profile <candidate-profile> add dsh-mobile@0.7.1
 # 可选：使用 Host 已配置模型的常驻 Bot 团队。
-dsh plugin --profile <candidate-profile> add ds-bot@0.4.7
+dsh plugin --profile <candidate-profile> add ds-bot@0.4.9
 
 # 固定来源；已发布 fork 使用精确 release tag。
 dsh plugin --profile <candidate-profile> add \
@@ -433,7 +434,7 @@ gh run list --repo <fork-owner/repo> --workflow sync-upstream.yml --limit 3
 | `dsh-spend`（停止维护） | `nonewind/dsh-spend` | **停止维护（冻结于 `v0.6.7-dev.4`）**：上游同步 Action 已停用，fork 不再跟随上游 |
 | `dsh-computer-use`（已归档） | `geohotstan/dsh-computer-use` | **已封版归档于 `v0.1.6-dev.4`**：上游同步已停用，由官方 DSH Computer Use（`@deepseek-ai/dsh-cua-bundle` / DS Bot 电脑操作）替代 |
 | `dsh-record-replay`（停止维护） | `humblebanana/dsh-record-replay` | **停止维护（冻结于 `v0.3.3-dev.3`）**：上游同步 Action 已停用，fork 不再跟随上游（配套 [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) `v0.1.1`） |
-| `dsh-taskboard-cloader`（已归档） | `cloader/dsh-taskboard` | **已封版归档于 `v0.7.13`**：上游同步已停用，目录改为直接跟随上游 npm 包 `dsh-taskboard`（`0.10.3`） |
+| `dsh-taskboard-cloader`（已归档） | `cloader/dsh-taskboard` | **已封版归档于 `v0.7.13`**：上游同步已停用，目录改为直接跟随上游 npm 包 `dsh-taskboard`（`0.10.4`） |
 | `dsh-browser` | `Lum1104/dsh-browser` | 历史 fork tag `v0.1.11` 保留本 fork 安装器和 Host 修复，并加入富文本输入、桥重启会话恢复、依赖安全修复、可见对话框优先排序、「不读页面上没渲染的内容」的正文提取修复，以及可按任务开启的非语义控件发现 |
 | `dsh-image-gen`（已归档） | `shanliuling/dsh-image-gen` | **已封版归档于 `v0.5.15`**：上游同步已停用，fork 不再维护 |
 | `open-record-replay`（辅助 CLI，停止维护） | `humblebanana/open-record-replay` | **停止维护（冻结于 `v0.1.1`）**：配套 `dsh-record-replay` 的录制 CLI fork，非独立 DSH 插件 |

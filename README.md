@@ -146,12 +146,12 @@ whether its `lib/` (or equivalent `main` target) is gitignored.
 | Plugin | Capability | Install from | Prerequisites |
 | --- | --- | --- | --- |
 | [`@yuxianglin/dsh-bridge-browser`](https://github.com/LiuRJ99/dsh-browser) | Browser bridge tools and Chrome/Firefox extension integration | GitHub Release `v0.1.17-dev.1`: bridge tarball + Chrome extension zip; bridge `0.0.17-dev.1` | Matching bridge and Chrome extension assets; rebuild both only for source installation; Firefox needs a separate build and token setup |
-| [`ds-bot` (DS Bot)](https://github.com/Fei2411/DS-Bot) | Persistent bot teams, Main Bots, bot-to-bot messages, group chats and memory | Exact registry version `0.4.7` | Host LLM, tools and Web services plus a configured model. Upstream npm package: install or update to the current registry version directly; no separate qualification round. Host peers are `*`. The bundle also selects the profile-wide `auto` search provider; see the DS Bot notes below |
+| [`ds-bot` (DS Bot)](https://github.com/Fei2411/DS-Bot) | Persistent bot teams, Main Bots, bot-to-bot messages, group chats and memory | Exact registry version `0.4.9` | Host LLM, tools and Web services plus a configured model. Upstream npm package: install or update to the current registry version directly; no separate qualification round. Since `0.4.9` the `dsh-llm`, `dsh-tools` and `dsh-typert-protocol` peers are minimum-only `>=0.2.2-rc.5` (the rest stay `*`), so a Host older than `0.2.2-rc.5` should keep DS Bot `0.4.7`. The bundle also selects the profile-wide `auto` search provider; see the DS Bot notes below |
 | [`dsh-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) | Web sidebar, explorer, editor, terminal, Git and browser surfaces; `ctx.betterSidebar` service | Exact registry version `0.33.0` | Optional UI service for Taskboard; `0.33.0` requires DSH `0.2.2-rc.3` or newer on the same line (`^0.2.2-rc.3` peers), so an older Host should stay on `0.32.1` (`^0.2.2-rc.2`; `0.32.0` adds the start-page takeover, Markdown previews and a side-chat overhaul), `0.32.0`/`0.30.1` (`^0.2.2-rc.1`) or `0.28.2` (`^0.2.1-rc.1`); Taskboard declares a minimum-only optional peer (`>=0.21.1`), so newer Sidebar releases are accepted without the optional-peer warning — see the consumer compatibility notes below |
 | [`dsh-decision-engine`](https://github.com/LiuRJ99/dsh-decision-engine) | Model-agnostic low-latency decision layer for DSH: pluggable Decision Engine and Providers, finite-candidate decision protocol, and Browser / Computer / Custom environment adapters | GitHub Release `v0.4.21` | DSH peer services; optional pinned SDK `@receptron/laya@0.1.1` for local inference; requires corresponding host tools/plugins if browser/computer adapters are enabled |
 | [`dsh-github-mcp`](https://github.com/GitRuozhi/dsh-github-mcp) | Official GitHub MCP server bridge (`mcp__github__*`) plus a REST file reader | Exact Git commit `5be9077d46bfed66b76843bbcc7bdc459990b3af` (upstream publishes no tags) | `GITHUB_TOKEN` in the DSH process environment; DSH commonly loads it from `$DSH_HOME/.env` |
 | [`dsh-mobile`](https://github.com/saya-ch/dsh-mobile) | Access to DSH sessions from a mobile device | Exact registry version `0.7.1` | Node `^22.19 || >=24`; optional React peer `^18.2.0`. LAN and remote access have separate controls; paired devices are fully trusted and remote is off by default. Preserve the private CA and paired-device store. Android App and plugin versions are independent from plugin `0.6.2` onward. Upstream `0.8.x`/`0.9.x` raise its React peer to `^19.3` and is not pinned here. See the Mobile qualification and diagnostics limit below |
-| [`dsh-taskboard`](https://github.com/cloader/dsh-taskboard) | Host-authoritative tasks, task tools, workspace claims, dependencies, scheduling and kanban UI | Exact registry version `0.10.3` | Upstream npm package (replaces archived fork `LiuRJ99/dsh-taskboard-cloader`); requires DSH `>=0.2.2-rc.3` and Node `>=24.9.0`, uses official DSH panels (`slots`) |
+| [`dsh-taskboard`](https://github.com/cloader/dsh-taskboard) | Host-authoritative tasks, task tools, workspace claims, dependencies, scheduling and kanban UI | Exact registry version `0.10.4` | Upstream npm package (replaces archived fork `LiuRJ99/dsh-taskboard-cloader`); requires DSH `>=0.2.2-rc.3` and Node `>=24.9.0`, uses official DSH panels (`slots`) |
 
 ### Legacy and archived plugins
 
@@ -199,7 +199,9 @@ Bots use Host-configured models. Team data, memory and secrets live under
 `$DSH_HOME/bot`, with chat sessions under `$DSH_HOME/sessions`; back up both when
 upgrading. DS Bot is an upstream registry package: install or update it directly
 to the current registry version; a release does not need a separate catalog
-qualification round. Wildcard Host peers do not establish a tested compatibility range.
+qualification round. Since `0.4.9`, the `dsh-llm`, `dsh-tools` and `dsh-typert-protocol`
+peers are minimum-only (`>=0.2.2-rc.5`), so an older Host stays on `0.4.7`; the remaining
+Host peers are `*`, which does not establish a tested compatibility range.
 
 ### Compatibility note
 
@@ -234,11 +236,11 @@ These commands use only public, exact sources:
 ```bash
 # Exact registry versions.
 dsh plugin --profile <candidate-profile> add dsh-better-sidebar@0.33.0
-dsh plugin --profile <candidate-profile> add dsh-taskboard@0.10.3
+dsh plugin --profile <candidate-profile> add dsh-taskboard@0.10.4
 # Optional: phone access works with both Desktop and Web profiles.
 dsh plugin --profile <candidate-profile> add dsh-mobile@0.7.1
 # Optional: persistent bot teams using Host-configured models.
-dsh plugin --profile <candidate-profile> add ds-bot@0.4.7
+dsh plugin --profile <candidate-profile> add ds-bot@0.4.9
 
 # Fixed sources; published forks use exact release tags.
 dsh plugin --profile <candidate-profile> add \
@@ -496,7 +498,7 @@ Assess each upstream release against the host you actually run before adopting i
 | `dsh-spend` (unmaintained) | `nonewind/dsh-spend` | **Unmaintained / frozen at `v0.6.7-dev.4`**: upstream sync workflow disabled; fork no longer tracks upstream |
 | `dsh-computer-use` (archived) | `geohotstan/dsh-computer-use` | **Archived / frozen at `v0.1.6-dev.4`**: upstream sync disabled; superseded by official DSH Computer Use (`@deepseek-ai/dsh-cua-bundle` / DS Bot Computer Use) |
 | `dsh-record-replay` (unmaintained) | `humblebanana/dsh-record-replay` | **Unmaintained / frozen at `v0.3.3-dev.3`**: upstream sync workflow disabled; fork no longer tracks upstream (paired with [`LiuRJ99/open-record-replay`](https://github.com/LiuRJ99/open-record-replay) `v0.1.1`) |
-| `dsh-taskboard-cloader` (archived) | `cloader/dsh-taskboard` | **Archived / frozen at `v0.7.13`**: upstream sync disabled; catalog now tracks the upstream npm package `dsh-taskboard` (`0.10.3`) directly |
+| `dsh-taskboard-cloader` (archived) | `cloader/dsh-taskboard` | **Archived / frozen at `v0.7.13`**: upstream sync disabled; catalog now tracks the upstream npm package `dsh-taskboard` (`0.10.4`) directly |
 | `dsh-browser` | `Lum1104/dsh-browser` | Historical fork tag `v0.1.11` includes the fork installer and Host fixes plus rich-text input, bridge-restart resume, dependency-security fixes, prioritized controls for visible dialogs, and opt-in scoped discovery of non-semantic controls |
 | `dsh-image-gen` (archived) | `shanliuling/dsh-image-gen` | **Archived / frozen at `v0.5.15`**: upstream sync disabled; fork is no longer maintained |
 | `open-record-replay` (helper CLI, unmaintained) | `humblebanana/open-record-replay` | **Unmaintained / frozen at `v0.1.1`**: helper CLI fork paired with `dsh-record-replay`; not a separate DSH plugin |
